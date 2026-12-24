@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lịch Sử Và Địa Lí Lớp 4 – Ôn Tập Cuối Học Kì I (KNTT)</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MÔN LỊCH SỬ VÀ ĐỊA LÍ LỚP 4 <span>• ÔN TẬP CUỐI HK I (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (100 câu • 9 chủ đề)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 – Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 – Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 – Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {};
+const QUESTIONS = [{"id": "LS_01", "source": "Đề cương – Câu 1", "topic": "1. Phương tiện học tập môn Lịch sử và Địa lí", "level": "Mức 1", "image": "", "stem": "Đường thẳng thể hiện một số sự kiện tiêu biểu của lịch sử Việt Nam từ năm 1945 đến năm 1975 gọi là:", "options": ["bản đồ.", "trục thời gian.", "hiện vật, tranh ảnh.", "lược đồ."], "answer": 1}, {"id": "LS_02", "source": "Đề cương – Câu 2", "topic": "1. Phương tiện học tập môn Lịch sử và Địa lí", "level": "Mức 1", "image": "", "stem": "Ý nào sau đây KHÔNG phải là hiện vật lịch sử?", "options": ["Mũi tên đồng Cổ Loa.", "Trống đồng Ngọc Lũ.", "Lẫy nỏ Đông Sơn.", "Hang Sơn Đoòng."], "answer": 3}, {"id": "LS_03a", "source": "Đề cương – Câu 3a (Sắp xếp thứ tự)", "topic": "1. Phương tiện học tập môn Lịch sử và Địa lí", "level": "Mức 2", "image": "", "stem": "Thứ tự đúng các bước sử dụng bảng số liệu, biểu đồ, trục thời gian trong học tập Lịch sử và Địa lí là:\n(1) Tìm các số liệu trong bảng hoặc mô tả nội dung cụ thể theo yêu cầu bài học.\n(2) Đọc tên bảng số liệu, biểu đồ, trục thời gian để biết nội dung thể hiện.\n(3) Đọc nội dung cột, hàng, chú giải hoặc các sự kiện để biết cách sắp xếp thông tin.", "options": ["(1) → (2) → (3)", "(2) → (3) → (1)", "(2) → (1) → (3)", "(3) → (2) → (1)"], "answer": 1}, {"id": "LS_03b", "source": "Đề cương – Câu 3b (Sắp xếp thứ tự)", "topic": "1. Phương tiện học tập môn Lịch sử và Địa lí", "level": "Mức 2", "image": "", "stem": "Thứ tự đúng các bước sử dụng hiện vật, tranh ảnh trong học tập Lịch sử và Địa lí là:\n(1) Quan sát và mô tả những đối tượng lịch sử hoặc địa lí qua hiện vật, tranh ảnh.\n(2) Nhận xét về các đối tượng lịch sử hoặc địa lí theo yêu cầu bài học.\n(3) Đọc tên hiện vật, tranh ảnh.", "options": ["(3) → (1) → (2)", "(1) → (3) → (2)", "(3) → (2) → (1)", "(2) → (1) → (3)"], "answer": 0}, {"id": "LS_06", "source": "Đề cương – Câu 6", "topic": "2. Địa phương em – Tỉnh Thanh Hóa", "level": "Mức 1", "image": "", "stem": "Tỉnh Thanh Hóa tiếp giáp với những tỉnh, quốc gia và vùng biển nào sau đây?", "options": ["Ninh Bình, Hòa Bình, Sơn La, Nghệ An, nước Lào và Biển Đông.", "Hà Nội, Hải Phòng, Quảng Ninh, Nghệ An và Biển Đông.", "Thái Bình, Nam Định, Hà Tĩnh, Quảng Bình và nước Lào.", "Lào Cai, Yên Bái, Phú Thọ, Nghệ An và vịnh Thái Lan."], "answer": 0}, {"id": "LS_07a", "source": "Đề cương – Câu 7 (Địa hình)", "topic": "2. Địa phương em – Tỉnh Thanh Hóa", "level": "Mức 1", "image": "", "stem": "Độ cao trung bình và các dạng địa hình chính của tỉnh Thanh Hóa là:", "options": ["Độ cao dưới 25 m; địa hình chỉ toàn đồng bằng ven biển.", "Độ cao trung bình 600 – 700 m; gồm núi, trung du, đồng bằng và ven biển.", "Độ cao trên 2 000 m; địa hình toàn cao nguyên đá vôi.", "Độ cao trung bình 100 – 200 m; chỉ có đồi thấp đỉnh tròn."], "answer": 1}, {"id": "LS_07b", "source": "Đề cương – Câu 7 (Sông, hồ)", "topic": "2. Địa phương em – Tỉnh Thanh Hóa", "level": "Mức 1", "image": "", "stem": "Dòng nào kể đúng tên các con sông và hồ lớn tiêu biểu ở tỉnh Thanh Hóa?", "options": ["Sông Hồng, sông Đà, sông Lô; hồ Ba Bể, hồ Thác Bà.", "Sông Hoạt, sông Mã, sông Yên, sông Lạch Bạng; hồ Cửa Đạt, hồ Yên Mỹ, hồ Sông Mực.", "Sông Hương, sông Thu Bồn, sông Hàn; hồ Tuyền Lâm.", "Sông Tiền, sông Hậu, sông Đồng Nai; hồ Dầu Tiếng."], "answer": 1}, {"id": "LS_08", "source": "Đề cương – Câu 8 (Khí hậu)", "topic": "2. Địa phương em – Tỉnh Thanh Hóa", "level": "Mức 2", "image": "", "stem": "Đặc điểm khí hậu của tỉnh Thanh Hóa là:", "options": ["Nhiệt độ trung bình năm 23 – 24°C, lượng mưa 1 600 – 2 300 mm; có 4 mùa xuân, hạ, thu, đông rõ rệt.", "Nhiệt độ trung bình năm dưới 15°C, mưa tuyết vào mùa đông.", "Nóng khô quanh năm, lượng mưa trung bình dưới 500 mm.", "Chỉ có hai mùa mưa và mùa khô, không có mùa đông lạnh."], "answer": 0}, {"id": "LS_09a", "source": "Đề cương – Câu 9 (Nông – Công nghiệp)", "topic": "2. Địa phương em – Tỉnh Thanh Hóa", "level": "Mức 1", "image": "", "stem": "Các cây trồng, vật nuôi và ngành công nghiệp tiêu biểu ở tỉnh Thanh Hóa là:", "options": ["Cây cao su, cà phê, hồ tiêu; công nghiệp khai thác dầu khí ngoài khơi.", "Lúa, khoai, sắn, bưởi, ổi, chuối, chè; trâu, bò, lợn, gà; dệt – may, chế biến lương thực thực phẩm, cơ khí, hóa chất.", "Cây thanh long, sầu riêng, chôm chôm; nuôi cừu và lạc đà.", "Cây hồi, quế, thảo quả; công nghiệp khai thác a-pa-tít."], "answer": 1}, {"id": "LS_09b", "source": "Đề cương – Câu 9 (Du lịch – Giao thông)", "topic": "2. Địa phương em – Tỉnh Thanh Hóa", "level": "Mức 1", "image": "", "stem": "Địa điểm du lịch nổi tiếng và tuyến quốc lộ đi qua địa bàn tỉnh Thanh Hóa là:", "options": ["Sầm Sơn, Thành Nhà Hồ, Suối Cá Thần; Quốc lộ 45, Quốc lộ 47.", "Vịnh Hạ Long, Yên Tử, Trà Cổ; Quốc lộ 18.", "Sa Pa, đỉnh Phan-xi-păng, Bắc Hà; Quốc lộ 4D.", "Phong Nha – Kẻ Bàng, Nhật Lệ; Quốc lộ 12A."], "answer": 0}, {"id": "LS_10", "source": "Đề cương – Câu 10 (Vận dụng)", "topic": "2. Địa phương em – Tỉnh Thanh Hóa", "level": "Mức 3", "image": "", "stem": "Hành động nào sau đây thể hiện ý thức bảo vệ môi trường địa phương của học sinh?", "options": ["Vứt rác thải nhựa xuống kênh mương và lòng sông Mã.", "Bỏ rác đúng nơi quy định, phân loại rác thải, tiết kiệm điện nước và ưu tiên phương tiện công cộng.", "Đốt rác thải sinh hoạt ngay gần khu dân cư và trường học.", "Xả nước thải chưa qua xử lí trực tiếp ra ao hồ."], "answer": 1}, {"id": "LS_11", "source": "Đề cương – Câu 11", "topic": "2. Địa phương em – Tỉnh Thanh Hóa", "level": "Mức 1", "image": "", "stem": "Món ăn đặc sản và lễ hội truyền thống nổi tiếng của quê hương Thanh Hóa là:", "options": ["Thắng cố, cơm lam; Lễ hội Gầu Tào, Lễ hội Lồng Tồng.", "Nem chua, bánh gai, chè lam; Lễ hội Lam Kinh, Lễ hội Bà Triệu, Lễ hội rước Thần cá.", "Bánh đậu xanh, vải thiều; Lễ hội Côn Sơn – Kiếp Bạc.", "Cốm làng Vòng, bún chả; Hội Gióng, Hội Lim."], "answer": 1}, {"id": "LS_12", "source": "Đề cương – Câu 12", "topic": "2. Địa phương em – Tỉnh Thanh Hóa", "level": "Mức 2", "image": "", "stem": "Dòng nào gồm toàn các danh nhân lịch sử, văn hóa tiêu biểu của tỉnh Thanh Hóa?", "options": ["Triệu Thị Trinh, Lê Hoàn, Lê Lợi, Lê Văn Hưu, Trịnh Kiểm, Nguyễn Hoàng.", "Lý Công Uẩn, Ngô Quyền, Trần Hưng Đạo, Chu Văn An.", "Đinh Bộ Lĩnh, Trương Hán Siêu, Nguyễn Công Trứ.", "Hai Bà Trưng, Phùng Hưng, Nguyễn Trãi, Nguyễn Du."], "answer": 0}, {"id": "LS_13", "source": "Đề cương – Câu 13", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Vùng Trung du và miền núi Bắc Bộ tiếp giáp với các quốc gia nào?", "options": ["Lào và Cam-pu-chia.", "Trung Quốc và Cam-pu-chia.", "Trung Quốc và Lào.", "Lào và Thái Lan."], "answer": 2}, {"id": "LS_14", "source": "Đề cương – Câu 14", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Trung du và miền núi Bắc Bộ là vùng lãnh thổ nằm ở phía nào của nước ta?", "options": ["Phía bắc.", "Phía nam.", "Phía đông.", "Phía tây."], "answer": 0}, {"id": "LS_15", "source": "Đề cương – Câu 15", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Địa danh nào sau đây KHÔNG thuộc vùng Trung du và miền núi Bắc Bộ?", "options": ["Cao nguyên Mộc Châu.", "Cao nguyên Đồng Văn.", "Dãy Hoàng Liên Sơn.", "Dãy Trường Sơn."], "answer": 3}, {"id": "LS_16", "source": "Đề cương – Câu 16", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Đỉnh núi cao nhất nước ta và nằm ở vùng Trung du và miền núi Bắc Bộ là:", "options": ["Phan-xi-păng.", "Phu Luông.", "Mẫu Sơn.", "Tây Côn Lĩnh."], "answer": 0}, {"id": "LS_17", "source": "Đề cương – Câu 17", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Địa hình chủ yếu của vùng Trung du và miền núi Bắc Bộ là:", "options": ["trung du.", "đồng bằng.", "đồi núi.", "cao nguyên."], "answer": 2}, {"id": "LS_18", "source": "Đề cương – Câu 18", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Đặc điểm của khu vực trung du Bắc Bộ là địa hình:", "options": ["núi với đỉnh nhọn, sườn thoải.", "núi với đỉnh tròn, sườn thoải.", "đồi với đỉnh nhọn, sườn thoải.", "đồi với đỉnh tròn, sườn thoải."], "answer": 3}, {"id": "LS_19", "source": "Đề cương – Câu 19", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Khí hậu vùng Trung du và miền núi Bắc Bộ là khí hậu nhiệt đới ẩm gió mùa, có:", "options": ["mùa hè mát mẻ, mùa đông ấm áp.", "nền nhiệt nóng quanh năm.", "mùa đông lạnh nhất cả nước.", "mùa hè nóng nhất cả nước."], "answer": 2}, {"id": "LS_20", "source": "Đề cương – Câu 20", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Con sông nào sau đây KHÔNG chảy qua vùng Trung du và miền núi Bắc Bộ?", "options": ["Sông Hồng.", "Sông Đà.", "Sông Chảy.", "Sông Thu Bồn."], "answer": 3}, {"id": "LS_21", "source": "Đề cương – Câu 21", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Khí hậu của vùng Trung du và miền núi Bắc Bộ chịu ảnh hưởng sâu sắc bởi:", "options": ["hướng của địa hình.", "hệ thống sông ngòi.", "độ cao địa hình.", "Biển Đông."], "answer": 2}, {"id": "LS_22", "source": "Đề cương – Câu 22", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Vùng Trung du và miền núi Bắc Bộ KHÔNG có loại tài nguyên khoáng sản nào sau đây?", "options": ["Than.", "Sắt.", "A-pa-tít.", "Dầu mỏ."], "answer": 3}, {"id": "LS_23", "source": "Đề cương – Câu 23 (Tổng hợp tự nhiên)", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Nhận định nào sau đây ĐÚNG về các dãy núi, cao nguyên và khoáng sản ở vùng Trung du và miền núi Bắc Bộ?", "options": ["Các dãy núi lớn gồm Hoàng Liên Sơn, Sông Gâm, Ngân Sơn, Bắc Sơn, Đông Triều; cao nguyên gồm Sơn La, Mộc Châu, Đồng Văn.", "Địa hình không có cao nguyên nào, chỉ có đồng bằng châu thổ rộng lớn.", "Sông ngòi ở đây ngắn, ít nước và không có giá trị về thuỷ điện.", "Nghèo tài nguyên khoáng sản nhất cả nước."], "answer": 0}, {"id": "LS_24", "source": "Đề cương – Câu 24 (Đánh dấu X)", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Phát biểu nào sau đây SAI khi nói về vùng Trung du và miền núi Bắc Bộ?", "options": ["Tiếp giáp với vịnh Bắc Bộ ở phía đông nam.", "Có nhiều sông lớn, lắm thác ghềnh thuận lợi cho phát triển thuỷ điện.", "Là nơi giàu tài nguyên khoáng sản bậc nhất cả nước.", "Có vùng biển rộng lớn nằm ở phía bắc của vùng."], "answer": 3}, {"id": "LS_25", "source": "Đề cương – Câu 25 (Nối cột)", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Ghép đặc điểm tự nhiên với ảnh hưởng tương ứng ở vùng Trung du và miền núi Bắc Bộ:\n(1) Địa hình bị chia cắt mạnh — (2) Loại đất chính là đất đỏ vàng — (3) Nhiều thiên tai như lũ quét, sương muối\na) Thích hợp trồng cây công nghiệp, cây ăn quả | b) Gây trở ngại cho giao thông | c) Gây thiệt hại về người và tài sản", "options": ["(1)-a, (2)-b, (3)-c", "(1)-b, (2)-a, (3)-c", "(1)-c, (2)-a, (3)-b", "(1)-b, (2)-c, (3)-a"], "answer": 1}, {"id": "LS_26", "source": "Đề cương – Câu 26 (Sơ đồ)", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Biện pháp nào sau đây KHÔNG thuộc nhóm biện pháp bảo vệ thiên nhiên và phòng, chống thiên tai ở vùng Trung du và miền núi Bắc Bộ?", "options": ["Trồng rừng và bảo vệ rừng đầu nguồn.", "Xây dựng các công trình thuỷ lợi và di chuyển người dân khỏi nơi có nguy cơ sạt lở, lũ quét.", "Sử dụng tiết kiệm, hiệu quả tài nguyên thiên nhiên và giáo dục ý thức bảo vệ môi trường.", "Đẩy mạnh chặt phá rừng tự nhiên để mở rộng diện tích nương rẫy du canh."], "answer": 3}, {"id": "LS_27", "source": "Đề cương – Câu 27 (Vận dụng)", "topic": "3. Thiên nhiên vùng Trung du và miền núi Bắc Bộ", "level": "Mức 3", "image": "", "stem": "Thời điểm lí tưởng nhất để đi du lịch Sa Pa ngắm các thung lũng hoa mơ, hoa mận, hoa đỗ quyên khoe sắc với thời tiết ban ngày nắng ấm, ban đêm se lạnh là:", "options": ["cuối mùa xuân và mùa hè (từ tháng 3 đến tháng 7 dương lịch).", "giữa mùa đông giá rét nhất (tháng 12 đến tháng 1) để tránh lạnh.", "những ngày có bão lớn và lũ quét ở miền núi.", "chỉ duy nhất một ngày trong năm."], "answer": 0}, {"id": "LS_28", "source": "Đề cương – Câu 28", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Phân bố dân cư ở vùng Trung du và miền núi Bắc Bộ có đặc điểm nào sau đây?", "options": ["Đồng đều giữa các tỉnh, các khu vực.", "Không đồng đều giữa các tỉnh, các khu vực.", "Mật độ dân số ở mức rất cao.", "Khu vực miền núi có mật độ dân số cao hơn khu vực trung du."], "answer": 1}, {"id": "LS_29", "source": "Đề cương – Câu 29", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Các dân tộc chủ yếu sinh sống ở vùng Trung du và miền núi Bắc Bộ là:", "options": ["Mường, Thái, Dao, Mông, Tày, Nùng, Kinh,...", "Kinh, Hà Nhì, Dao, Mông, Chăm,...", "Hoa, Kinh, Mường, Thái, Khơ-me,...", "Gia Rai, Xơ Đăng, Mạ, Ê Đê, Ba Na,..."], "answer": 0}, {"id": "LS_30", "source": "Đề cương – Câu 30", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Ruộng bậc thang thường được làm ở:", "options": ["đỉnh núi.", "sườn núi.", "chân núi.", "trong thung lũng."], "answer": 1}, {"id": "LS_31", "source": "Đề cương – Câu 31", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Ruộng bậc thang KHÔNG có vai trò nào sau đây?", "options": ["Hạn chế tình trạng phá rừng làm nương rẫy.", "Đảm bảo lương thực cho người dân.", "Giúp giao thông thuận tiện hơn.", "Thúc đẩy hoạt động du lịch của vùng."], "answer": 2}, {"id": "LS_32", "source": "Đề cương – Câu 32", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Ruộng bậc thang nổi tiếng ở tỉnh Lào Cai là:", "options": ["Hoàng Su Phì.", "Mù Cang Chải.", "Sa Pa.", "Y Tý."], "answer": 2}, {"id": "LS_33", "source": "Đề cương – Câu 33", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Tên của nhà máy thuỷ điện lớn nằm trên sông Đà ở tỉnh Sơn La là:", "options": ["Hoà Bình.", "Lai Châu.", "Sơn La.", "Thác Bà."], "answer": 2}, {"id": "LS_34", "source": "Đề cương – Câu 34", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Khai thác than đá phát triển mạnh nhất ở tỉnh:", "options": ["Điện Biên.", "Quảng Ninh.", "Thái Nguyên.", "Lào Cai."], "answer": 1}, {"id": "LS_35", "source": "Đề cương – Câu 35", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Vai trò quan trọng nhất của các nhà máy thuỷ điện ở vùng Trung du và miền núi Bắc Bộ là:", "options": ["phát triển du lịch.", "nuôi trồng thuỷ sản.", "giảm lũ cho các vùng đồng bằng.", "cung cấp điện phục vụ cho sinh hoạt và sản xuất."], "answer": 3}, {"id": "LS_36", "source": "Đề cương – Câu 36", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Khoáng sản a-pa-tít (ở Lào Cai) được khai thác chủ yếu để:", "options": ["luyện kim.", "sản xuất điện.", "sản xuất phân lân.", "làm vật liệu xây dựng."], "answer": 2}, {"id": "LS_37", "source": "Đề cương – Câu 37 (Điền từ)", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Chọn cụm từ đúng điền vào chỗ trống:\n“Vùng Trung du và miền núi Bắc Bộ có diện tích (1) …… nhưng ít dân nên đây là vùng dân cư (2) …… . Dân cư trong vùng phân bố (3) …… giữa khu vực miền núi và khu vực trung du.”", "options": ["(1) rộng – (2) thưa thớt – (3) không đồng đều", "(1) hẹp – (2) đông đúc – (3) đồng đều", "(1) rộng – (2) đông đúc nhất cả nước – (3) đồng đều", "(1) nhỏ – (2) thưa thớt – (3) tập trung hết ở đỉnh núi"], "answer": 0}, {"id": "LS_38", "source": "Đề cương – Câu 38", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Dòng nào kể đúng tên các nhà máy thuỷ điện lớn ở vùng Trung du và miền núi Bắc Bộ?", "options": ["Lai Châu, Sơn La, Thác Bà, Hoà Bình, Tuyên Quang.", "Trị An, Yaly, Sê San, Đa Nhim.", "Bản Vẽ, Hủa Na, Cửa Đạt.", "Thác Mơ, Cần Đơn, Hàm Thuận."], "answer": 0}, {"id": "LS_39", "source": "Đề cương – Câu 39", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Hát Then là loại hình diễn xướng âm nhạc dân gian của những dân tộc nào?", "options": ["Tày, Nùng, Lô Lô.", "Tày, Mông, Nùng.", "Tày, Nùng, Thái.", "Tày, Thái, Dao."], "answer": 2}, {"id": "LS_40", "source": "Đề cương – Câu 40", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Xoè là loại hình múa truyền thống của dân tộc nào?", "options": ["Kinh.", "Thái.", "Tày.", "Mường."], "answer": 1}, {"id": "LS_41", "source": "Đề cương – Câu 41", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Nghệ thuật Xoè Thái được UNESCO ghi danh là Di sản văn hoá phi vật thể đại diện của nhân loại vào năm nào?", "options": ["Năm 1990.", "Năm 2011.", "Năm 2000.", "Năm 2021."], "answer": 3}, {"id": "LS_42", "source": "Đề cương – Câu 42 (Đánh dấu X)", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Những trò chơi dân gian nào thường được tổ chức trong các lễ hội ở vùng Trung du và miền núi Bắc Bộ?", "options": ["Kéo co, đẩy gậy.", "Té nước, đua ghe ngo.", "Cờ người, đua bò Bảy Núi.", "Chọi trâu Đồ Sơn, bơi chải."], "answer": 0}, {"id": "LS_43", "source": "Đề cương – Câu 43 (Đánh dấu X)", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Thông qua các làn điệu hát Then, người dân vùng Trung du và miền núi Bắc Bộ mong muốn điều gì?", "options": ["Trời yên biển lặng, ngư dân đánh bắt được nhiều tôm cá ngoài khơi.", "Cuộc sống tốt lành, mùa màng bội thu, con người khoẻ mạnh, bản mường ấm no.", "Cầu cho nước sông Hồng dâng cao làm ngập đồng ruộng.", "Các vị thần phù hộ để xây dựng thật nhiều nhà cao tầng."], "answer": 1}, {"id": "LS_44", "source": "Đề cương – Câu 44 (Đánh dấu X)", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Xoè Thái thường được biểu diễn vào những dịp nào trong năm?", "options": ["Ngày lễ, tết và ngày vui của gia đình, dòng họ.", "Chỉ biểu diễn trong ngày giỗ.", "Chỉ biểu diễn khi cả gia đình đi tham quan.", "Chỉ biểu diễn vào giữa đêm khuya mùa đông."], "answer": 0}, {"id": "LS_45", "source": "Đề cương – Câu 45", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Dòng nào kể đúng tên các lễ hội truyền thống tiêu biểu ở vùng Trung du và miền núi Bắc Bộ?", "options": ["Lễ hội Gầu Tào, Lễ hội Lồng Tồng, Lễ hội Đền Hùng, Lễ hội Xương Giang.", "Lễ hội Chùa Hương, Hội Lim, Lễ hội Phủ Dầy.", "Lễ hội Ka-tê, Lễ hội Ok Om Bok.", "Lễ hội Cầu Ngư, Lễ hội Đua thuyền sông Hương."], "answer": 0}, {"id": "LS_46", "source": "Đề cương – Câu 46 (Chợ phiên)", "topic": "4. Dân cư, sản xuất & văn hóa vùng Trung du và miền núi Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Đặc điểm nào sau đây KHÔNG ĐÚNG về cảnh chợ phiên ở vùng Trung du và miền núi Bắc Bộ?", "options": ["Chợ thường họp vào những ngày nhất định trong tuần hoặc trong tháng.", "Hàng hoá phần lớn là sản vật địa phương như thổ cẩm, công cụ sản xuất, thắng cố, cơm lam.", "Chợ phiên còn là nơi giao lưu, gặp gỡ của bà con các dân tộc.", "Chợ phiên chỉ bán các thiết bị điện tử nhập khẩu, không bán nông sản địa phương."], "answer": 3}, {"id": "LS_47", "source": "Đề cương – Câu 47", "topic": "5. Đền Hùng và lễ giỗ Tổ Hùng Vương", "level": "Mức 1", "image": "", "stem": "Khu di tích lịch sử Đền Hùng thuộc địa bàn tỉnh nào hiện nay?", "options": ["Yên Bái.", "Phú Thọ.", "Thái Nguyên.", "Vĩnh Phúc."], "answer": 1}, {"id": "LS_48", "source": "Đề cương – Câu 48", "topic": "5. Đền Hùng và lễ giỗ Tổ Hùng Vương", "level": "Mức 1", "image": "", "stem": "Hiện nay, lễ giỗ Tổ Hùng Vương được tổ chức vào thời gian nào trong năm?", "options": ["Mồng Năm tháng Năm âm lịch.", "Mồng Hai tháng Chín âm lịch.", "Mồng Mười tháng Ba âm lịch.", "Rằm tháng Tám âm lịch."], "answer": 2}, {"id": "LS_49", "source": "Đề cương – Câu 49", "topic": "5. Đền Hùng và lễ giỗ Tổ Hùng Vương", "level": "Mức 2", "image": "", "stem": "Ngày giỗ Tổ Hùng Vương được chọn là ngày Quốc lễ, điều này thể hiện truyền thống tốt đẹp nào của dân tộc ta?", "options": ["Tiên học lễ, hậu học văn.", "Uống nước nhớ nguồn.", "Ăn quả nhớ kẻ trồng cây.", "Học thầy không tày học bạn."], "answer": 1}, {"id": "LS_50", "source": "Đề cương – Câu 50 (Điền từ)", "topic": "5. Đền Hùng và lễ giỗ Tổ Hùng Vương", "level": "Mức 2", "image": "", "stem": "Thông tin nào sau đây ĐÚNG về phần lễ và phần hội trong lễ giỗ Tổ Hùng Vương?", "options": ["Nghi thức quan trọng nhất là lễ rước kiệu vua và lễ dâng hương tại Đền Thượng; phần hội có gói bánh chưng, giã bánh giầy, hát Xoan, đấu vật.", "Phần lễ chỉ tổ chức ở Đền Hạ và không có nghi thức dâng hương.", "Phần hội chỉ có đua thuyền trên biển.", "Lễ giỗ Tổ Hùng Vương chỉ tổ chức 10 năm một lần."], "answer": 0}, {"id": "LS_51", "source": "Đề cương – Câu 51", "topic": "5. Đền Hùng và lễ giỗ Tổ Hùng Vương", "level": "Mức 1", "image": "", "stem": "Truyền thuyết nào sau đây KHÔNG gắn liền với thời đại Hùng Vương?", "options": ["Con Rồng cháu Tiên; Sự tích Bánh chưng, bánh giầy.", "Sơn Tinh, Thuỷ Tinh; Thánh Gióng.", "Chử Đồng Tử – Tiên Dung; Sự tích Quả dưa hấu.", "Sự tích Hồ Gươm trả gươm thần cho Rùa Vàng."], "answer": 3}, {"id": "LS_53", "source": "Đề cương – Câu 53", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Vùng Đồng bằng Bắc Bộ KHÔNG tiếp giáp với:", "options": ["vùng Duyên hải miền Trung.", "vùng Nam Bộ.", "vùng Trung du và miền núi Bắc Bộ.", "vịnh Bắc Bộ."], "answer": 1}, {"id": "LS_54", "source": "Đề cương – Câu 54", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Địa hình vùng Đồng bằng Bắc Bộ có đặc điểm nào sau đây?", "options": ["Chủ yếu là đồi núi.", "Cao ở phía đông, thấp dần về phía tây.", "Có các dãy núi lan ra sát biển.", "Tương đối bằng phẳng."], "answer": 3}, {"id": "LS_55", "source": "Đề cương – Câu 55", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Vùng Đồng bằng Bắc Bộ có độ cao trung bình dưới:", "options": ["10 m.", "15 m.", "20 m.", "25 m."], "answer": 3}, {"id": "LS_56", "source": "Đề cương – Câu 56", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Con sông nào sau đây KHÔNG chảy qua vùng Đồng bằng Bắc Bộ?", "options": ["Sông Hồng.", "Sông Đáy.", "Sông Mã.", "Sông Luộc."], "answer": 2}, {"id": "LS_57", "source": "Đề cương – Câu 57", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Loại đất chủ yếu ở vùng Đồng bằng Bắc Bộ là:", "options": ["đất phù sa.", "đất đỏ vàng.", "đất mặn.", "đất phèn."], "answer": 0}, {"id": "LS_58", "source": "Đề cương – Câu 58", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Dòng nào kể đúng tên các con sông chảy qua vùng Đồng bằng Bắc Bộ?", "options": ["Sông Hồng, sông Đáy, sông Đuống, sông Trà Lí, sông Luộc, sông Thương, sông Cầu.", "Sông Tiền, sông Hậu, sông Vàm Cỏ Đông.", "Sông Ba, sông Côn, sông Trà Khúc.", "Sông Lam, sông Gianh, sông Thạch Hãn."], "answer": 0}, {"id": "LS_59", "source": "Đề cương – Câu 59 (Điền từ)", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Đặc điểm khí hậu của vùng Đồng bằng Bắc Bộ là:", "options": ["Nhiệt đới gió mùa, nhiệt độ trung bình năm trên 23°C; mùa đông lạnh, ít mưa; mùa hạ nóng, mưa nhiều; lượng mưa 1 600 – 1 800 mm.", "Nóng quanh năm, nhiệt độ trung bình luôn trên 30°C, không có mùa đông lạnh.", "Khí hậu ôn đới mát mẻ quanh năm, mùa đông có tuyết rơi dày.", "Lượng mưa trung bình năm rất thấp, dưới 400 mm."], "answer": 0}, {"id": "LS_60", "source": "Đề cương – Câu 60 (So sánh)", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Điểm khác nhau cơ bản giữa địa hình vùng Đồng bằng Bắc Bộ và vùng Trung du và miền núi Bắc Bộ là:", "options": ["Đồng bằng Bắc Bộ tương đối bằng phẳng, độ cao dưới 25 m, dạng hình tam giác; Trung du và miền núi Bắc Bộ chủ yếu là đồi núi và cao nguyên.", "Đồng bằng Bắc Bộ có nhiều đỉnh núi cao trên 3 000 m; Trung du và miền núi Bắc Bộ thấp dưới 25 m.", "Cả hai vùng đều có địa hình hoàn toàn bằng phẳng như nhau.", "Đồng bằng Bắc Bộ có địa hình bị chia cắt mạnh bởi nhiều dãy núi cao."], "answer": 0}, {"id": "LS_61", "source": "Đề cương – Câu 61 (Đánh dấu X)", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Phát biểu nào sau đây ĐÚNG về thiên nhiên vùng Đồng bằng Bắc Bộ?", "options": ["Sinh vật tự nhiên của vùng Đồng bằng Bắc Bộ rất phong phú nhưng chịu tác động lớn của con người.", "Vào mùa hạ, các con sông ở vùng Đồng bằng Bắc Bộ thường cạn kiệt nước.", "Đồng bằng Bắc Bộ chỉ do sông Đà bồi đắp phù sa.", "Con người chưa từng tác động đến tự nhiên ở vùng Đồng bằng Bắc Bộ."], "answer": 0}, {"id": "LS_62", "source": "Đề cương – Câu 62 (Thuận lợi – Khó khăn)", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Khó khăn chủ yếu về mặt tự nhiên đối với sản xuất và đời sống ở vùng Đồng bằng Bắc Bộ là:", "options": ["Mùa đông nhiệt độ hạ thấp ảnh hưởng cây trồng, vật nuôi; mùa hạ mưa nhiều nước sông dâng cao gây ngập lụt.", "Địa hình đồi núi hiểm trở, chia cắt mạnh gây tắc nghẽn giao thông.", "Không có hệ thống sông ngòi nên luôn thiếu nước tưới quanh năm.", "Thường xuyên xảy ra động đất và núi lửa phun trào."], "answer": 0}, {"id": "LS_63", "source": "Đề cương – Câu 63 (Vận dụng)", "topic": "6. Thiên nhiên vùng Đồng bằng Bắc Bộ", "level": "Mức 3", "image": "", "stem": "Biện pháp nào sau đây giúp bảo vệ thiên nhiên ở vùng Đồng bằng Bắc Bộ?", "options": ["Sử dụng phân bón hữu cơ, xử lí nước thải, phân loại rác đúng quy định, trồng cây và thành lập các khu bảo tồn thiên nhiên.", "Tăng cường sử dụng thuốc trừ sâu hoá học và phân bón vô cơ quá mức.", "San lấp toàn bộ các khu bảo tồn đất ngập nước để xây khu công nghiệp.", "Xả trực tiếp rác thải sinh hoạt xuống hệ thống sông Hồng."], "answer": 0}, {"id": "LS_64", "source": "Đề cương – Câu 64", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Dân tộc sinh sống chủ yếu ở vùng Đồng bằng Bắc Bộ là:", "options": ["dân tộc Kinh.", "dân tộc Mông.", "dân tộc Thái.", "dân tộc Chăm."], "answer": 0}, {"id": "LS_65", "source": "Đề cương – Câu 65", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Đồng bằng Bắc Bộ là vùng trồng lúa lớn thứ mấy của nước ta?", "options": ["Thứ nhất.", "Thứ hai.", "Thứ ba.", "Thứ tư."], "answer": 1}, {"id": "LS_66", "source": "Đề cương – Câu 66", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Gốm, sứ (như gốm Bát Tràng, Chu Đậu) được tạo thành từ vật liệu chính nào?", "options": ["Đồng.", "Cát.", "Đất sét.", "Gỗ."], "answer": 2}, {"id": "LS_67", "source": "Đề cương – Câu 67", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Hệ thống đê ở vùng Đồng bằng Bắc Bộ có vai trò quan trọng nhất là:", "options": ["ngăn lũ và giúp trồng lúa nhiều vụ trong năm.", "ngăn phù sa sông bồi đắp cho ruộng đồng.", "làm đường cao tốc nối liền các tỉnh miền núi.", "ngăn hoàn toàn gió mùa đông bắc."], "answer": 0}, {"id": "LS_68", "source": "Đề cương – Câu 68 (Giải thích)", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Vì sao vùng Đồng bằng Bắc Bộ có dân cư tập trung đông đúc nhất nước ta?", "options": ["Vì có địa hình bằng phẳng, đất phù sa màu mỡ, nguồn nước dồi dào, thuận lợi cho sinh sống, giao thông và sản xuất.", "Vì diện tích của vùng lớn gấp 5 lần vùng Trung du và miền núi Bắc Bộ.", "Vì vùng có khí hậu lạnh giá quanh năm.", "Vì người dân chủ yếu sống bằng nghề khai thác khoáng sản trên núi cao."], "answer": 0}, {"id": "LS_70", "source": "Đề cương – Câu 70 (Đánh dấu X)", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Phát biểu nào sau đây SAI về dân cư và hoạt động sản xuất ở vùng Đồng bằng Bắc Bộ?", "options": ["Dân cư tập trung đông đúc nhất cả nước.", "Đất đai màu mỡ, nguồn nước dồi dào giúp phát triển mạnh trồng lúa nước, rau màu và cây ăn quả.", "Có nhiều làng nghề thủ công truyền thống nổi tiếng.", "Trồng cây công nghiệp lâu năm trên quy mô lớn là hoạt động sản xuất truyền thống của vùng."], "answer": 3}, {"id": "LS_71", "source": "Đề cương – Câu 71 (Đánh dấu X)", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Làng quê truyền thống vùng Đồng bằng Bắc Bộ thường có những hình ảnh đặc trưng nào?", "options": ["Luỹ tre xanh, cây đa, giếng nước, sân đình.", "Nhà rông cao vút và rừng cồng chiêng.", "Chợ nổi trên sông và vườn dừa bạt ngàn.", "Ruộng bậc thang trên sườn núi cao và nhà trình tường."], "answer": 0}, {"id": "LS_72", "source": "Đề cương – Câu 72 (Đánh dấu X)", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Nhóm nào dưới đây chỉ gồm các lễ hội nổi tiếng ở vùng Đồng bằng Bắc Bộ?", "options": ["Hội Lim, Hội Gióng, Lễ hội Phủ Dầy.", "Lễ hội Gầu Tào, Lễ hội Lồng Tồng.", "Lễ hội Ka-tê, Lễ hội Đua bò Bảy Núi.", "Lễ hội Cồng chiêng Tây Nguyên, Lễ hội Đua voi."], "answer": 0}, {"id": "LS_73", "source": "Đề cương – Câu 73 (Đúng/Sai)", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 1", "image": "", "stem": "Phát biểu nào sau đây SAI về làng quê và lễ hội ở vùng Đồng bằng Bắc Bộ?", "options": ["Làng quê truyền thống thường có luỹ tre, cổng làng, cây đa, giếng nước, sân đình.", "Nhà truyền thống ở vùng Đồng bằng Bắc Bộ thường là nhà cao tầng hiện đại xây bằng bê tông cốt thép.", "Vùng Đồng bằng Bắc Bộ có nhiều lễ hội truyền thống lớn.", "Lễ hội được tổ chức để cầu mong mưa thuận gió hoà, may mắn đến với mọi người."], "answer": 1}, {"id": "LS_74", "source": "Đề cương – Câu 74 (Điền từ)", "topic": "7. Dân cư, sản xuất & văn hóa vùng Đồng bằng Bắc Bộ", "level": "Mức 2", "image": "", "stem": "Điền từ thích hợp:\n“Các lễ hội ở Đồng bằng Bắc Bộ thường được tổ chức vào (1) …… để cầu cho mọi người mạnh khoẻ, (2) …… . Trong lễ hội có tế lễ và nhiều trò chơi dân gian như (3) …… .”", "options": ["(1) mùa xuân – (2) mùa màng bội thu – (3) đánh đu, đấu vật, kéo co, cờ người", "(1) mùa đông – (2) tuyết rơi nhiều – (3) lướt ván, trượt tuyết", "(1) mùa thu – (2) đi săn thú rừng – (3) bắn nỏ, đua ngựa", "(1) mùa hạ – (2) tránh nắng nóng – (3) bơi lội ngoài biển"], "answer": 0}, {"id": "LS_75", "source": "Đề cương – Câu 75", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 1", "image": "", "stem": "Đoạn sông Hồng chảy trên lãnh thổ Việt Nam bắt đầu từ tỉnh nào?", "options": ["Lào Cai.", "Hà Giang.", "Lai Châu.", "Yên Bái."], "answer": 0}, {"id": "LS_76", "source": "Đề cương – Câu 76", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 1", "image": "", "stem": "Nền văn minh sông Hồng hình thành cách ngày nay khoảng bao nhiêu năm?", "options": ["Khoảng 1 500 năm.", "Khoảng 2 500 năm.", "Khoảng 2 700 năm.", "Khoảng 3 000 năm."], "answer": 2}, {"id": "LS_77", "source": "Đề cương – Câu 77", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 1", "image": "", "stem": "Trống đồng Đông Sơn được phát hiện lần đầu tiên ở tỉnh nào?", "options": ["Hoà Bình.", "Sơn La.", "Thanh Hoá.", "Hà Nam."], "answer": 2}, {"id": "LS_78", "source": "Đề cương – Câu 78", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 1", "image": "", "stem": "Thành Cổ Loa là kinh đô của nhà nước nào?", "options": ["Văn Lang.", "Âu Lạc.", "Đại Cồ Việt.", "Đại Việt."], "answer": 1}, {"id": "LS_79", "source": "Đề cương – Câu 79", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 1", "image": "", "stem": "Dòng nào gồm các tên gọi khác của sông Hồng?", "options": ["Nhị Hà, Hồng Hà, sông Xích Đằng, sông Kẻ Chợ, sông Cái.", "Sông Cửu Long, sông Hậu Giang, sông Tiền Giang.", "Sông Hương, sông Ngự Hà, sông Bến Hải.", "Sông Bạch Đằng, sông Lục Đầu, sông Cầu."], "answer": 0}, {"id": "LS_80", "source": "Đề cương – Câu 80 (Điền từ)", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 2", "image": "", "stem": "Thông tin nào sau đây ĐÚNG về tổ chức nhà nước và thành tựu tiêu biểu của nền văn minh sông Hồng?", "options": ["Đứng đầu Nhà nước Văn Lang là Hùng Vương, đứng đầu Nhà nước Âu Lạc là An Dương Vương, giúp việc có Lạc hầu, Lạc tướng; thành tựu tiêu biểu là trống đồng Đông Sơn, thành Cổ Loa.", "Đứng đầu Nhà nước Văn Lang là An Dương Vương, đứng đầu Nhà nước Âu Lạc là Lý Thái Tổ.", "Thành tựu tiêu biểu của nền văn minh sông Hồng là Hoàng thành Thăng Long và Khuê Văn Các.", "Nhà nước Văn Lang có kinh đô đặt tại thành Cổ Loa (Đông Anh, Hà Nội)."], "answer": 0}, {"id": "LS_81", "source": "Đề cương – Câu 81 (Đúng/Sai)", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 2", "image": "", "stem": "Phát biểu nào sau đây SAI về sông Hồng và văn minh sông Hồng?", "options": ["Sông Hồng bắt nguồn từ Trung Quốc.", "Văn minh sông Hồng là nền văn minh đầu tiên của người Việt cổ.", "Trống đồng Ngọc Lũ là loại trống đẹp nhất của trống đồng Đông Sơn.", "Thành Cổ Loa là kinh đô của Nhà nước Văn Lang."], "answer": 3}, {"id": "LS_82", "source": "Đề cương – Câu 82 (Nối cột)", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 2", "image": "", "stem": "Nhóm nào sau đây chỉ gồm những nét thuộc ĐỜI SỐNG VẬT CHẤT của người Việt cổ thời Văn Lang – Âu Lạc?", "options": ["Nguồn lương thực chính là gạo nếp; ở nhà sàn; đi lại bằng thuyền; trồng dâu, nuôi tằm, dệt vải.", "Thờ cúng tổ tiên, thờ thần Sông, thần Núi; phong tục nhuộm răng đen, ăn trầu.", "Tổ chức lễ hội đua thuyền, đấu vật, nhảy múa theo tiếng trống đồng.", "Tín ngưỡng thờ Vua Hùng và các anh hùng có công dựng nước."], "answer": 0}, {"id": "LS_83", "source": "Đề cương – Câu 83", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 1", "image": "", "stem": "Ý nào sau đây KHÔNG phải là lợi ích của sông Hồng đối với vùng Đồng bằng Bắc Bộ?", "options": ["Bồi đắp phù sa, tạo nên những đồng bằng màu mỡ, trù phú.", "Cung cấp nước cho đời sống sinh hoạt và sản xuất của con người.", "Là tuyến giao thông đường thuỷ quan trọng và giàu tiềm năng du lịch.", "Cung cấp nguồn dầu mỏ và khí đốt lớn nhất cả nước."], "answer": 3}, {"id": "LS_84", "source": "Đề cương – Câu 84 (Vận dụng)", "topic": "8. Sông Hồng và văn minh sông Hồng", "level": "Mức 3", "image": "", "stem": "Việc làm nào sau đây góp phần gìn giữ và phát huy giá trị của sông Hồng?", "options": ["Khai thác tài nguyên hợp lí, bảo vệ hệ thống đê và tuyên truyền chung tay bảo vệ nguồn nước sông Hồng.", "Xả nước thải công nghiệp chưa qua xử lí trực tiếp xuống lòng sông.", "Khai thác cát trái phép gây sạt lở bờ đê sông Hồng.", "Vứt rác thải sinh hoạt bừa bãi dọc hai bên bờ sông."], "answer": 0}, {"id": "LS_85", "source": "Đề cương – Câu 85", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 1", "image": "", "stem": "Vị vua nào thời Lý đã quyết định dời đô và đổi tên Đại La thành Thăng Long?", "options": ["Lý Thái Tổ.", "Lý Thánh Tông.", "Lý Nhân Tông.", "Lý Huệ Tông."], "answer": 0}, {"id": "LS_86", "source": "Đề cương – Câu 86", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 2", "image": "", "stem": "Yếu tố nào dưới đây KHÔNG phải lợi thế của thành Đại La được nêu trong Chiếu dời đô?", "options": ["Muôn vật phong phú, tốt tươi.", "Đất rộng, bằng phẳng, màu mỡ.", "Dân không khổ vì ngập lụt.", "Có thể phòng thủ nhờ địa hình đồi núi."], "answer": 3}, {"id": "LS_87", "source": "Đề cương – Câu 87", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 1", "image": "", "stem": "Ý nghĩa của tên gọi Thăng Long thời Lý là gì?", "options": ["Thanh bình, thịnh vượng.", "Trường tồn, yên vui.", "Rồng bay lên.", "Rồng phượng về chầu."], "answer": 2}, {"id": "LS_88", "source": "Đề cương – Câu 88", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 1", "image": "", "stem": "Thủ đô Hà Nội nằm ở vùng nào của nước ta?", "options": ["Trung du và miền núi Bắc Bộ.", "Đồng bằng Bắc Bộ.", "Duyên hải miền Trung.", "Tây Nguyên."], "answer": 1}, {"id": "LS_89", "source": "Đề cương – Câu 89 (Đúng/Sai)", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 1", "image": "", "stem": "Phát biểu nào sau đây ĐÚNG về sự kiện dời đô năm 1010?", "options": ["Lý Thái Tổ dời đô từ Hoa Lư ra Đại La và đổi tên thành Thăng Long; năm 2010 Hà Nội kỉ niệm 1 000 năm Thăng Long – Hà Nội.", "Lý Thánh Tông là người đổi tên Đại La thành Thăng Long.", "Lý Thái Tổ dời đô từ Cổ Loa ra Hoa Lư và đổi tên thành Hà Nội.", "Sự kiện dời đô ra Thăng Long diễn ra vào năm 1070."], "answer": 0}, {"id": "LS_90", "source": "Đề cương – Câu 90 (Điền từ)", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 2", "image": "", "stem": "Điền thông tin phù hợp:\n“Sau khi lên làm vua, (1) …… dời đô ra (2) …… vào năm 1010 và đổi tên thành (3) …… . Từ đó, nơi đây là kinh đô của các triều đại: (4) …… .”", "options": ["(1) Lý Công Uẩn – (2) Đại La – (3) Thăng Long – (4) Lý, Trần, Hậu Lê", "(1) Đinh Bộ Lĩnh – (2) Hoa Lư – (3) Đại Cồ Việt – (4) Đinh, Tiền Lê", "(1) Ngô Quyền – (2) Cổ Loa – (3) Đông Đô – (4) Ngô, Lý", "(1) Quang Trung – (2) Phú Xuân – (3) Đông Kinh – (4) Tây Sơn, Nguyễn"], "answer": 0}, {"id": "LS_92", "source": "Đề cương – Câu 92", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 1", "image": "", "stem": "Dòng nào kể đúng một số tên gọi khác trong lịch sử của Thăng Long – Hà Nội?", "options": ["Đông Đô, Đông Quan, Đông Kinh.", "Tây Đô, Phú Xuân, Gia Định.", "Hoa Lư, Phố Hiến, Hội An.", "Cổ Loa, Phong Châu, Bạch Hạc."], "answer": 0}, {"id": "LS_93", "source": "Đề cương – Câu 93 (Nối cột)", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 2", "image": "", "stem": "Ghép mốc thời gian với sự kiện lịch sử tiêu biểu của Thăng Long – Hà Nội:\n(1) Năm 1882 — (2) Ngày 2 – 9 – 1945 — (3) Cuối tháng 12 – 1972\na) Bác Hồ đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình | b) Quân dân Hà Nội chiến đấu chống chiến tranh phá hoại của Mỹ (Điện Biên Phủ trên không) | c) Quân dân ta chiến đấu bảo vệ thành Hà Nội dưới sự lãnh đạo của Tổng đốc Hoàng Diệu", "options": ["(1)-a, (2)-b, (3)-c", "(1)-c, (2)-a, (3)-b", "(1)-b, (2)-c, (3)-a", "(1)-c, (2)-b, (3)-a"], "answer": 1}, {"id": "LS_94", "source": "Đề cương – Câu 94", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 2", "image": "", "stem": "Dẫn chứng nào sau đây chứng minh Hà Nội là trung tâm chính trị, kinh tế, văn hoá, giáo dục của cả nước?", "options": ["Là nơi làm việc của các cơ quan Trung ương; tập trung nhiều nhà máy, trung tâm thương mại, trường đại học, viện nghiên cứu và nhiều di tích lịch sử – văn hoá nhất cả nước.", "Là nơi duy nhất ở Việt Nam có sản xuất lúa gạo và đánh bắt cá biển.", "Là tỉnh có diện tích đồi núi lớn nhất vùng Tây Bắc.", "Là nơi đặt tất cả các nhà máy thuỷ điện lớn nhất cả nước."], "answer": 0}, {"id": "LS_95", "source": "Đề cương – Câu 95 (Vận dụng)", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 3", "image": "", "stem": "Biện pháp nào sau đây góp phần gìn giữ các giá trị văn hoá truyền thống của Hà Nội?", "options": ["Tuyên truyền nâng cao ý thức người dân, chú trọng bảo tồn di sản văn hoá và đưa giáo dục lịch sử địa phương vào nhà trường.", "Phá bỏ toàn bộ các khu phố cổ và di tích lịch sử để xây trung tâm thương mại.", "Chỉ quan tâm phát triển kinh tế mà không cần bảo vệ các di tích văn hoá.", "Hạn chế học sinh tham quan, tìm hiểu các bảo tàng và di tích lịch sử."], "answer": 0}, {"id": "LS_96", "source": "Đề cương – Câu 96", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 1", "image": "", "stem": "Văn Miếu – Quốc Tử Giám được bắt đầu xây dựng vào thời nào?", "options": ["Thời Lý.", "Thời Trần.", "Thời Lê.", "Thời Nguyễn."], "answer": 0}, {"id": "LS_97", "source": "Đề cương – Câu 97", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 1", "image": "", "stem": "Công trình nào ở khu di tích Văn Miếu – Quốc Tử Giám được chọn là biểu tượng của Thủ đô Hà Nội?", "options": ["Cổng Văn Miếu.", "Khuê Văn Các.", "Nhà bia Tiến sĩ.", "Khu Đại Thành."], "answer": 1}, {"id": "LS_98", "source": "Đề cương – Câu 98 (Điền từ)", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 2", "image": "", "stem": "Chọn từ thích hợp điền vào chỗ trống trong câu nói nổi tiếng của Thân Nhân Trung khắc trên bia Tiến sĩ:\n“Hiền tài là (1) …… quốc gia, (1) …… thịnh thì thế nước mạnh, rồi lên cao, (1) …… suy thì thế nước yếu, rồi xuống thấp.”", "options": ["nguyên khí", "sức mạnh", "tài sản", "niềm tin"], "answer": 0}, {"id": "LS_99", "source": "Đề cương – Câu 99 (Nối cột)", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 2", "image": "", "stem": "Ghép tên công trình ở Văn Miếu – Quốc Tử Giám với chức năng phù hợp:\n(1) Văn Miếu — (2) Quốc Tử Giám — (3) Nhà bia Tiến sĩ\na) Đặt các bia đá khắc tên những người đỗ tiến sĩ thời Hậu Lê và thời Mạc | b) Thờ Khổng Tử và các học trò của ông | c) Nơi học tập của các hoàng tử, con gia đình quý tộc và những người giỏi trong nước", "options": ["(1)-a, (2)-b, (3)-c", "(1)-b, (2)-c, (3)-a", "(1)-c, (2)-b, (3)-a", "(1)-b, (2)-a, (3)-c"], "answer": 1}, {"id": "LS_100", "source": "Đề cương – Câu 100 (Đúng/Sai)", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 2", "image": "", "stem": "Phát biểu nào sau đây ĐÚNG về Văn Miếu – Quốc Tử Giám?", "options": ["Việc dựng bia ghi danh những người đỗ đạt nhằm khuyến khích tinh thần hiếu học; ngày nay Văn Miếu – Quốc Tử Giám là nơi tôn vinh truyền thống hiếu học của dân tộc.", "Văn Miếu – Quốc Tử Giám được bắt đầu xây dựng dưới thời nhà Nguyễn.", "Văn Miếu – Quốc Tử Giám chỉ dành cho con em vua chúa, không cho người giỏi trong nước theo học.", "Các bia Tiến sĩ ở Văn Miếu được làm bằng gỗ lim."], "answer": 0}, {"id": "LS_101", "source": "Đề cương – Câu 101 (Vận dụng)", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 3", "image": "", "stem": "Hành động nào sau đây KHÔNG nên làm khi tham quan khu di tích Văn Miếu – Quốc Tử Giám?", "options": ["Giữ gìn vệ sinh chung, bỏ rác đúng nơi quy định.", "Lắng nghe hướng dẫn viên thuyết minh để tìm hiểu truyền thống hiếu học.", "Xoa đầu rùa đá hoặc khắc tên, viết, vẽ bậy lên bia Tiến sĩ và tường di tích.", "Tuyên truyền, giới thiệu vẻ đẹp của Văn Miếu – Quốc Tử Giám tới bạn bè."], "answer": 2}, {"id": "LS_102", "source": "Đề cương – Câu 102 (Tổng hợp)", "topic": "9. Thăng Long – Hà Nội và Văn Miếu – Quốc Tử Giám", "level": "Mức 2", "image": "", "stem": "Nhận định nào sau đây ĐÚNG khi so sánh vùng Đồng bằng Bắc Bộ với vùng Trung du và miền núi Bắc Bộ?", "options": ["Địa hình Đồng bằng Bắc Bộ thấp hơn, độ dốc sông nhỏ hơn và mật độ dân cư đông đúc hơn vùng Trung du và miền núi Bắc Bộ.", "Địa hình Đồng bằng Bắc Bộ cao hơn và độ dốc sông lớn hơn vùng Trung du và miền núi Bắc Bộ.", "Dân cư ở vùng Trung du và miền núi Bắc Bộ đông đúc hơn vùng Đồng bằng Bắc Bộ.", "Cả hai vùng đều có độ cao địa hình và mật độ dân cư bằng nhau."], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>

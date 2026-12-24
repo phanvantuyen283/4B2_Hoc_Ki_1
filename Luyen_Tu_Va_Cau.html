@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luyện Từ Và Câu Lớp 4 – 150 Câu Trắc Nghiệm (30 Đề KNTT)</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">PHÂN MÔN: LUYỆN TỪ VÀ CÂU 4 <span>• 150 CÂU (30 ĐỀ KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (150 câu • Đề 1–30)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 – Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 – Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 – Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {};
+const QUESTIONS = [{"id": "D01_C07", "source": "Đề 1 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Cặp từ nào KHÔNG cùng loại với các từ còn lại trong hai nhóm sau?\nNhóm a: hoa hồng, khoe sắc, hoa cúc, hoa nhài\nNhóm b: bông hoa, tươi đẹp, rực rỡ, thơm ngát", "options": ["hoa hồng và tươi đẹp", "khoe sắc và bông hoa", "hoa cúc và rực rỡ", "hoa nhài và thơm ngát"], "answer": 1}, {"id": "D01_C08", "source": "Đề 1 – Câu 8", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Các danh từ riêng có trong câu “Bác Tư ở làng Đông Sơn ngày nào cũng gánh nước từ suối Mơ về nhà.” là:", "options": ["Bác Tư, làng, suối", "Tư, Đông Sơn, Mơ", "Bác, Đông Sơn, nhà", "Tư, làng Đông Sơn, suối"], "answer": 1}, {"id": "D01_C09", "source": "Đề 1 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong đoạn văn sau có tác dụng gì?\nNgười gùi nước dặn cái bình nứt:\n– Ngươi hãy ngắm những bông hoa bên vệ đường nhé!", "options": ["Đánh dấu các ý liệt kê", "Nối các từ trong một liên danh", "Đánh dấu ý nghĩ của nhân vật", "Đánh dấu lời nói của nhân vật"], "answer": 3}, {"id": "D01_C10", "source": "Đề 1 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Những từ ngữ nào trong câu “Cái bình nứt cúi đầu, buồn bã xin lỗi người gùi nước.” được dùng để nhân hoá cái bình nứt?", "options": ["cúi đầu, buồn bã, xin lỗi", "cái bình nứt, cúi đầu, buồn bã", "buồn bã, người gùi nước", "xin lỗi, người gùi nước"], "answer": 0}, {"id": "D01_C11", "source": "Đề 1 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào dưới đây viết lại câu “Những bông hoa mọc bên vệ đường.” có sử dụng biện pháp nhân hoá?", "options": ["Những bông hoa đỏ thắm mọc bên vệ đường.", "Những bông hoa mọc thành từng khóm bên vệ đường.", "Những bông hoa tươi cười vẫy chào mọi người bên vệ đường.", "Những bông hoa bên vệ đường đẹp như một bức tranh."], "answer": 2}, {"id": "D02_C07", "source": "Đề 2 – Câu 7", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Cặp danh từ nào trong bài “Chiếc đèn ông sao” gồm 1 danh từ chỉ người và 1 danh từ chỉ thời gian?", "options": ["ông – đêm rằm", "nan tre – Trung thu", "bạn bè – ngôi sao", "em – cánh sao"], "answer": 0}, {"id": "D02_C08", "source": "Đề 2 – Câu 8", "topic": "4. Quy tắc viết hoa", "level": "Mức 2", "stem": "Dòng nào viết đúng quy tắc viết hoa tên tổ chức trong câu: “Anh trai em là đội viên đội thiếu niên tiền phong hồ chí minh.”?", "options": ["Đội thiếu niên tiền phong Hồ Chí Minh", "Đội Thiếu Niên Tiền Phong Hồ Chí Minh", "Đội Thiếu niên Tiền phong Hồ Chí Minh", "đội Thiếu niên Tiền phong Hồ Chí Minh"], "answer": 2}, {"id": "D02_C09", "source": "Đề 2 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Cần điền dấu câu nào vào ô trống và dấu đó có tác dụng gì?\nÔng dặn em:\n☐ Cháu nhớ phết hồ thật mỏng nhé!", "options": ["Dấu phẩy – ngăn cách các bộ phận trong câu", "Dấu gạch ngang – đánh dấu lời nói của nhân vật", "Dấu chấm hỏi – dùng để đặt câu hỏi", "Dấu gạch ngang – đánh dấu các ý liệt kê"], "answer": 1}, {"id": "D02_C10", "source": "Đề 2 – Câu 10", "topic": "2. Động từ", "level": "Mức 1", "stem": "Câu văn “Ông vót nan, uốn khung, còn em cắt giấy, phết hồ.” có bao nhiêu động từ?", "options": ["1 động từ", "2 động từ", "3 động từ", "4 động từ (vót, uốn, cắt, phết)"], "answer": 3}, {"id": "D02_C11", "source": "Đề 2 – Câu 11", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các tính từ trong đoạn: “Chiếc đèn ông sao của em thật rực rỡ. Năm cánh sao đỏ thắm, đuôi giấy vàng tươi. Ánh nến lung linh, ấm áp.”?", "options": ["rực rỡ, đỏ thắm, vàng tươi, lung linh, ấm áp", "đèn ông sao, rực rỡ, đỏ thắm, vàng tươi", "rực rỡ, cánh sao, lung linh, ấm áp", "thật, đỏ thắm, đuôi giấy, ánh nến"], "answer": 0}, {"id": "D03_C07", "source": "Đề 3 – Câu 7", "topic": "2. Động từ", "level": "Mức 1", "stem": "Các động từ có trong câu “Mèo nhào bột, chế màu rồi chạy ra vườn tưới cây.” là:", "options": ["nhào, chế, chạy, tưới", "Mèo, bột, màu, vườn", "nhào bột, ra vườn, cây", "chế, màu, chạy, vườn"], "answer": 0}, {"id": "D03_C08", "source": "Đề 3 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong câu “– Anh chị có phúc lớn rồi. Anh có biết con gái anh là một thiên tài hội hoạ không?” có tác dụng gì?", "options": ["Đánh dấu các ý liệt kê", "Nối các từ trong một liên danh", "Đánh dấu lời nói của nhân vật", "Đánh dấu ý nghĩ của nhân vật"], "answer": 2}, {"id": "D03_C09", "source": "Đề 3 – Câu 9", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Trong câu “Mèo trải những bức tranh ngộ nghĩnh cho bé Quỳnh xem. Mặt chú Tiến Lê rạng rỡ.”, cách phân loại nào đúng?", "options": ["Danh từ: bức tranh, mặt | Động từ: trải, xem | Tính từ: ngộ nghĩnh, rạng rỡ", "Danh từ: trải, xem | Động từ: ngộ nghĩnh, rạng rỡ | Tính từ: bức tranh, mặt", "Danh từ: bức tranh, rạng rỡ | Động từ: trải, mặt | Tính từ: ngộ nghĩnh, xem", "Danh từ: ngộ nghĩnh, mặt | Động từ: trải, bức tranh | Tính từ: xem, rạng rỡ"], "answer": 0}, {"id": "D03_C10", "source": "Đề 3 – Câu 10", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Cặp từ nào KHÔNG cùng loại với các từ còn lại trong hai nhóm sau?\nNhóm a: niềm vui, vui vẻ, hào hứng, phấn khởi\nNhóm b: rực rỡ, ngộ nghĩnh, nỗi xấu hổ, dễ mến", "options": ["vui vẻ và rực rỡ", "niềm vui và nỗi xấu hổ", "hào hứng và ngộ nghĩnh", "phấn khởi và dễ mến"], "answer": 1}, {"id": "D03_C11", "source": "Đề 3 – Câu 11", "topic": "4. Quy tắc viết hoa", "level": "Mức 3", "stem": "Câu nào viết ĐÚNG quy tắc viết hoa tất cả các tên riêng dưới đây?", "options": ["Chủ nhật, chú Tiến Lê đưa Kiều Phương và bé Quỳnh đến bảo tàng Mĩ thuật Việt Nam.", "Chủ nhật, chú Tiến Lê đưa Kiều Phương và bé Quỳnh đến Bảo tàng Mĩ thuật Việt Nam.", "Chủ nhật, chú tiến lê đưa Kiều Phương và bé Quỳnh đến Bảo Tàng Mĩ Thuật Việt Nam.", "Chủ nhật, chú Tiến Lê đưa Kiều phương và bé quỳnh đến Bảo tàng mĩ thuật Việt Nam."], "answer": 1}, {"id": "D04_C07", "source": "Đề 4 – Câu 7", "topic": "2. Động từ", "level": "Mức 1", "stem": "Các động từ có trong câu “Chú gà vỗ cánh phành phạch rồi rướn cổ gáy.” là:", "options": ["vỗ, rướn, gáy", "chú gà, cánh, cổ", "phành phạch, vỗ, cổ", "vỗ cánh, phành phạch, cổ"], "answer": 0}, {"id": "D04_C08", "source": "Đề 4 – Câu 8", "topic": "4. Quy tắc viết hoa", "level": "Mức 1", "stem": "Dòng nào dưới đây viết đúng tên tổ chức dành cho người cao tuổi?", "options": ["Hội người cao tuổi Việt Nam", "Hội Người Cao Tuổi Việt Nam", "Hội Người cao tuổi Việt Nam", "hội Người cao tuổi việt Nam"], "answer": 2}, {"id": "D04_C09", "source": "Đề 4 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Nối đúng tác dụng dấu gạch ngang với câu văn:\n(1) Đánh dấu lời nói | (2) Đánh dấu ý liệt kê | (3) Nối các từ trong liên danh\na) Chuyến xe Hà Nội – Thái Bình | b) Bà dặn: – Cháu nhớ cho gà ăn! | c) Chuồng gà có: – Máng thóc; – Máng nước.", "options": ["(1)-a, (2)-b, (3)-c", "(1)-b, (2)-c, (3)-a", "(1)-c, (2)-a, (3)-b", "(1)-b, (2)-a, (3)-c"], "answer": 1}, {"id": "D04_C10", "source": "Đề 4 – Câu 10", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Cặp từ nào thích hợp để điền vào câu: “Chú gà trống có chiếc mào (……) và dáng đi (……).”?", "options": ["đỏ hỏn / oai oái", "đỏ chót / oai oái", "đỏ chót / oai vệ", "đỏ hỏn / oai vệ"], "answer": 2}, {"id": "D04_C11", "source": "Đề 4 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào viết lại câu “Con gà trống gáy vào buổi sáng.” có sử dụng biện pháp nhân hoá?", "options": ["Con gà trống gáy rất to vào mỗi buổi sáng.", "Chú gà trống oai vệ cất tiếng kèn gọi cả xóm thức dậy mỗi buổi sáng.", "Con gà trống có bộ lông đẹp gáy vào buổi sáng.", "Buổi sáng nào con gà trống nhà bà cũng gáy vang."], "answer": 1}, {"id": "D05_C07", "source": "Đề 5 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Cặp từ nào KHÔNG cùng loại với các từ còn lại trong hai nhóm sau?\nNhóm a: thơm, tràm, ngái, cúc áo\nNhóm b: chim, ong, hót, kì nhông", "options": ["tràm và chim", "thơm và hót", "ngái và ong", "cúc áo và kì nhông"], "answer": 1}, {"id": "D05_C08", "source": "Đề 5 – Câu 8", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Các tính từ có trong câu “Nắng vàng rực, gió mát rượi, hương hoa tràm thơm ngây ngất.” là:", "options": ["vàng rực, mát rượi, thơm ngây ngất", "nắng, gió, hương hoa tràm", "vàng rực, gió, hoa tràm", "nắng, mát rượi, thơm"], "answer": 0}, {"id": "D05_C09", "source": "Đề 5 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Cần điền dấu câu nào vào các ô trống sau và dấu đó có tác dụng gì?\nTrong rừng tràm có rất nhiều loài vật:\n☐ Chim áo già, chim manh manh;\n☐ Kì nhông;\n☐ Ong mật.", "options": ["Dấu gạch ngang – đánh dấu lời nói của nhân vật", "Dấu gạch ngang – đánh dấu các ý liệt kê", "Dấu gạch ngang – nối các từ trong một liên danh", "Dấu phẩy – ngăn cách các từ ngữ"], "answer": 1}, {"id": "D05_C10", "source": "Đề 5 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Trong câu “Những bông hoa tràm thức dậy, tươi cười đón ánh nắng ban mai.”, sự vật nào được nhân hoá và bằng cách nào?", "options": ["Ánh nắng ban mai – gọi bằng từ dùng để gọi người.", "Những bông hoa tràm – tả bằng từ ngữ chỉ hoạt động, trạng thái của người.", "Những bông hoa tràm – trò chuyện như với người.", "Ánh nắng ban mai – so sánh với con người."], "answer": 1}, {"id": "D05_C11", "source": "Đề 5 – Câu 11", "topic": "2. Động từ", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các động từ trong đoạn: “Mấy con kì nhông nằm phơi lưng trên gốc cây mục. Nghe tiếng chân chó săn, chúng quật đuôi rồi chạy tứ tán.”?", "options": ["nằm, phơi, nghe, quật, chạy", "kì nhông, nằm, phơi, chạy", "nằm, gốc cây, nghe, quật", "phơi, chó săn, quật, tứ tán"], "answer": 0}, {"id": "D06_C07", "source": "Đề 6 – Câu 7", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Các danh từ chỉ hiện tượng tự nhiên có trong câu “Đêm rằm, trăng sáng vằng vặc, gió thổi mát rượi, sương rơi lấm tấm.” là:", "options": ["đêm rằm, trăng, gió", "trăng, gió, sương", "sáng, mát rượi, lấm tấm", "thổi, rơi, sương"], "answer": 1}, {"id": "D06_C08", "source": "Đề 6 – Câu 8", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Câu thơ “Trăng ơi… từ đâu đến?” sử dụng biện pháp nhân hoá theo cách nào?", "options": ["Gọi trăng bằng từ ngữ dùng để gọi người", "Tả trăng bằng từ ngữ chỉ hoạt động của người", "Trò chuyện với trăng như trò chuyện với người", "Tả trăng bằng từ ngữ chỉ đặc điểm của người"], "answer": 2}, {"id": "D06_C09", "source": "Đề 6 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong câu “Đêm rằm, đoàn tàu Hà Nội – Đà Nẵng chạy qua cánh đồng ngập ánh trăng.” có tác dụng gì?", "options": ["Nối các từ trong một liên danh", "Đánh dấu lời nói của nhân vật", "Đánh dấu các ý liệt kê", "Đánh dấu ý nghĩ của nhân vật"], "answer": 0}, {"id": "D06_C10", "source": "Đề 6 – Câu 10", "topic": "4. Quy tắc viết hoa", "level": "Mức 1", "stem": "Dòng nào viết đúng quy tắc viết hoa tên tổ chức trong câu: “Đêm Trung thu, em cùng các bạn đến nhà thiếu nhi thành phố hải phòng xem rước đèn.”?", "options": ["Nhà thiếu nhi thành phố Hải Phòng", "Nhà Thiếu nhi thành phố Hải Phòng", "Nhà Thiếu Nhi Thành Phố Hải Phòng", "nhà Thiếu nhi Thành phố Hải Phòng"], "answer": 1}, {"id": "D06_C11", "source": "Đề 6 – Câu 11", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các tính từ trong đoạn: “Đêm rằm, vầng trăng tròn vành vạnh, sáng vằng vặc. Bầu trời trong xanh, gió thổi mát rượi.”?", "options": ["tròn vành vạnh, sáng vằng vặc, trong xanh, mát rượi", "vầng trăng, tròn vành vạnh, trong xanh, gió", "tròn vành vạnh, sáng vằng vặc, bầu trời, mát rượi", "đêm rằm, sáng vằng vặc, trong xanh, thổi"], "answer": 0}, {"id": "D07_C07", "source": "Đề 7 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Câu văn “Cây mít sum suê, lá xanh mướt, hoa na thơm lừng.” có bao nhiêu tính từ?", "options": ["2 tính từ", "3 tính từ (sum suê, xanh mướt, thơm lừng)", "4 tính từ", "5 tính từ"], "answer": 1}, {"id": "D07_C08", "source": "Đề 7 – Câu 8", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Cặp danh từ nào gồm 1 danh từ chỉ người và 1 danh từ chỉ thời gian có trong bài “Vườn nhà”?", "options": ["thầy – mùa hè", "cây mít – vại nước", "anh Thư – quả na", "chào mào – đêm"], "answer": 0}, {"id": "D07_C09", "source": "Đề 7 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Những câu nào có dấu gạch ngang dùng để đánh dấu lời nói của nhân vật?\na) Tuyến xe Hà Nội – Nam Định rất đông khách.\nb) Thầy bảo: – Mỗi đứa sẽ có một cây na.\nc) Trận đấu Hà Nội – Hải Phòng rất hay.\nd) U hỏi: – Mùa này mày ra mấy quả?", "options": ["Câu a và c", "Câu b và d", "Câu a và b", "Câu c và d"], "answer": 1}, {"id": "D07_C10", "source": "Đề 7 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Trong câu “Cây mít đứng trầm ngâm bên vại nước, rì rào trò chuyện với gió.”, sự vật nào được nhân hoá và bằng cách nào?", "options": ["Vại nước – tả bằng từ ngữ chỉ hoạt động của người.", "Cây mít – tả bằng từ ngữ chỉ hoạt động, trạng thái của người (đứng trầm ngâm, trò chuyện).", "Gió – gọi bằng từ dùng để gọi người.", "Cây mít – so sánh với con người."], "answer": 1}, {"id": "D07_C11", "source": "Đề 7 – Câu 11", "topic": "2. Động từ", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các động từ trong đoạn: “Mỗi sáng, anh Thả tưới nước cho cây na. Anh nhổ cỏ, bắt sâu rồi vun đất quanh gốc.”?", "options": ["tưới, nhổ, bắt, vun", "sáng, tưới, nhổ, sâu", "tưới nước, cây na, vun đất", "nhổ, cỏ, bắt, gốc"], "answer": 0}, {"id": "D08_C07", "source": "Đề 8 – Câu 7", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Trong câu “Cô giáo, lớp trưởng và các bạn đang dựng lều thì gió thổi, mưa rơi, sấm nổ.”, cách phân loại danh từ nào đúng?", "options": ["Chỉ người: cô giáo, lớp trưởng, bạn | Hiện tượng tự nhiên: gió, mưa, sấm", "Chỉ người: cô giáo, lều, bạn | Hiện tượng tự nhiên: gió, thổi, mưa", "Chỉ người: lớp trưởng, dựng, bạn | Hiện tượng tự nhiên: mưa, rơi, sấm", "Chỉ người: cô giáo, lớp trưởng | Hiện tượng tự nhiên: lều, gió, mưa"], "answer": 0}, {"id": "D08_C08", "source": "Đề 8 – Câu 8", "topic": "2. Động từ", "level": "Mức 1", "stem": "Dòng nào dưới đây chỉ gồm động từ?", "options": ["lều, gió, chạy", "vui, nắng, hát", "dựng, buộc, lều", "dựng, buộc, chia"], "answer": 3}, {"id": "D08_C09", "source": "Đề 8 – Câu 9", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Cặp tính từ nào thích hợp điền vào chỗ trống để tả cơn mưa?\n“Bầu trời bỗng ……… . Những hạt mưa ……… rơi lộp độp trên mái lều.”", "options": ["tối sầm / nặng hạt", "chạy nhanh / ngọt ngào", "rực rỡ / thơm ngát", "vui vẻ / hiền lành"], "answer": 0}, {"id": "D08_C10", "source": "Đề 8 – Câu 10", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 2", "stem": "Trong đoạn:\nLớp trưởng Hưng nói to:\n(1) – Các bạn đừng sợ!\nCả lớp chia nhau làm việc:\n(2) – Tổ Một giữ cọc lều; (3) – Tổ Hai buộc dây; (4) – Tổ Ba gom đồ.\nNhận xét nào đúng?", "options": ["(1) đánh dấu lời nói; (2), (3), (4) đánh dấu các ý liệt kê.", "Cả bốn dấu gạch ngang đều đánh dấu lời nói của nhân vật.", "(2) nối các từ trong một liên danh.", "(1) đánh dấu ý liệt kê; (2), (3), (4) đánh dấu lời nói."], "answer": 0}, {"id": "D08_C11", "source": "Đề 8 – Câu 11", "topic": "4. Quy tắc viết hoa", "level": "Mức 3", "stem": "Câu nào viết ĐÚNG quy tắc viết hoa tất cả các tên riêng dưới đây?", "options": ["Ở Sóc Sơn, bạn Hưng cùng lớp 4A Trường Tiểu học Kim Đồng học sơ cứu với Hội Chữ thập đỏ.", "Ở sóc Sơn, bạn Hưng cùng lớp 4A trường Tiểu học Kim Đồng học sơ cứu với Hội chữ thập đỏ.", "Ở Sóc Sơn, bạn hưng cùng lớp 4A Trường tiểu học Kim đồng học sơ cứu với Hội Chữ Thập Đỏ.", "Ở Sóc sơn, bạn Hưng cùng lớp 4A Trường Tiểu Học Kim Đồng học sơ cứu với hội Chữ thập đỏ."], "answer": 0}, {"id": "D09_C07", "source": "Đề 9 – Câu 7", "topic": "2. Động từ", "level": "Mức 1", "stem": "Các động từ có trong câu “Dưới gốc bàng, chúng em đọc truyện, gấp thuyền và hát.” là:", "options": ["đọc, gấp, hát", "gốc bàng, truyện, thuyền", "chúng em, đọc, gấp", "gấp, thuyền, hát"], "answer": 0}, {"id": "D09_C08", "source": "Đề 9 – Câu 8", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Các từ “mùa xuân, buổi trưa, hôm qua” thuộc nhóm danh từ nào?", "options": ["Danh từ chỉ người", "Danh từ chỉ vật", "Danh từ chỉ thời gian", "Danh từ chỉ hiện tượng tự nhiên"], "answer": 2}, {"id": "D09_C09", "source": "Đề 9 – Câu 9", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Những từ ngữ nào dùng để nhân hoá cây bàng trong câu “Mùa xuân, cây bàng thức dậy, khoác lên mình chiếc áo xanh non.”?", "options": ["mùa xuân, xanh non", "thức dậy, khoác lên mình chiếc áo", "cây bàng, mùa xuân", "chiếc áo, xanh non"], "answer": 1}, {"id": "D09_C10", "source": "Đề 9 – Câu 10", "topic": "4. Quy tắc viết hoa", "level": "Mức 2", "stem": "Dòng nào viết đúng quy tắc viết hoa tên cơ quan, tổ chức trong câu: “Cây bàng được trồng từ ngày trường tiểu học hoà bình mới thành lập.”?", "options": ["trường Tiểu học Hoà Bình", "Trường tiểu học Hoà Bình", "Trường Tiểu học Hoà Bình", "Trường Tiểu Học Hoà Bình"], "answer": 2}, {"id": "D09_C11", "source": "Đề 9 – Câu 11", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các tính từ trong đoạn: “Mùa hè, tán bàng xanh um, rộng như một chiếc ô khổng lồ. Mùa thu, lá bàng đỏ thắm, quả bàng vàng ươm.”?", "options": ["xanh um, rộng, khổng lồ, đỏ thắm, vàng ươm", "tán bàng, xanh um, đỏ thắm, vàng ươm", "mùa hè, rộng, khổng lồ, lá bàng", "xanh um, chiếc ô, đỏ thắm, quả bàng"], "answer": 0}, {"id": "D10_C07", "source": "Đề 10 – Câu 7", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Câu văn “Trần Quốc Khái quê ở làng Quất Động, huyện Thường Tín.” có bao nhiêu danh từ riêng?", "options": ["3 danh từ riêng (Trần Quốc Khái, Quất Động, Thường Tín)", "4 danh từ riêng", "5 danh từ riêng", "2 danh từ riêng"], "answer": 0}, {"id": "D10_C08", "source": "Đề 10 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 2", "stem": "Các dấu gạch ngang trong đoạn “Trên lầu chỉ có:\n– Hai pho tượng Phật;\n– Hai cái lọng;\n– Một bức trướng thêu và một vò nước.” có tác dụng gì?", "options": ["Đánh dấu lời nói của nhân vật", "Đánh dấu ý nghĩ của nhân vật", "Nối các từ trong một liên danh", "Đánh dấu các ý liệt kê"], "answer": 3}, {"id": "D10_C09", "source": "Đề 10 – Câu 9", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Cặp từ nào KHÔNG cùng loại với các từ còn lại trong hai nhóm sau?\nNhóm a: thêu, khéo léo, may, dệt\nNhóm b: xâu, kim, chỉ, khung thêu", "options": ["thêu và kim", "khéo léo và xâu", "may và chỉ", "dệt và khung thêu"], "answer": 1}, {"id": "D10_C10", "source": "Đề 10 – Câu 10", "topic": "4. Quy tắc viết hoa", "level": "Mức 1", "stem": "Dòng nào viết đúng quy tắc viết hoa tên cơ quan trong câu: “Ở Hà Nội, bảo tàng mĩ thuật việt nam trưng bày nhiều bức tranh thêu rất đẹp.”?", "options": ["Bảo tàng Mĩ thuật Việt Nam", "Bảo tàng mĩ thuật Việt Nam", "Bảo Tàng Mĩ Thuật Việt Nam", "bảo tàng Mĩ thuật Việt Nam"], "answer": 0}, {"id": "D10_C11", "source": "Đề 10 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào dưới đây sử dụng biện pháp nhân hoá để nói về chiếc kim hoặc cuộn chỉ?", "options": ["Chiếc kim nhỏ xíu và sáng bóng nằm trên mặt bàn.", "Chị kim khâu chăm chỉ luồn lách qua từng thớ vải, dẫn theo bạn chỉ hồng.", "Cuộn chỉ màu đỏ được bà cất gọn trong chiếc hộp gỗ.", "Chiếc kim này nhọn và dài hơn chiếc kim kia."], "answer": 1}, {"id": "D11_C07", "source": "Đề 11 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Trong câu “Em tô bầu trời xanh biếc, vẽ ông mặt trời đỏ rực.”, cách phân loại từ loại nào đúng?", "options": ["Danh từ: bầu trời, ông mặt trời | Động từ: tô, vẽ | Tính từ: xanh biếc, đỏ rực", "Danh từ: tô, vẽ | Động từ: xanh biếc, đỏ rực | Tính từ: bầu trời, mặt trời", "Danh từ: bầu trời, xanh biếc | Động từ: tô, vẽ | Tính từ: mặt trời, đỏ rực", "Danh từ: em, tô | Động từ: bầu trời, vẽ | Tính từ: xanh biếc, đỏ rực"], "answer": 0}, {"id": "D11_C08", "source": "Đề 11 – Câu 8", "topic": "6. Biện pháp nhân hóa", "level": "Mức 1", "stem": "Những từ ngữ nào được dùng để nhân hoá các cây bút màu trong khổ thơ:\n“Hộp bút màu của em / Mười hai bạn xinh xắn / Mỗi bạn một màu áo / Xếp hàng thật ngay ngắn.”?", "options": ["hộp bút, màu, ngay ngắn", "bạn, màu áo, xếp hàng", "mười hai, xinh xắn, của em", "hộp bút, mười hai, màu áo"], "answer": 1}, {"id": "D11_C09", "source": "Đề 11 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong đoạn văn sau có tác dụng gì?\nVẽ xong, em khoe với mẹ:\n– Mẹ ơi, con vẽ được cả quê ngoại rồi!", "options": ["Đánh dấu các ý liệt kê", "Đánh dấu lời nói của nhân vật", "Nối các từ trong một liên danh", "Đánh dấu ý nghĩ của nhân vật"], "answer": 1}, {"id": "D11_C10", "source": "Đề 11 – Câu 10", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Dòng nào chọn đúng cả 4 tính từ tả bức tranh:\n“Bầu trời (xanh ngắt/xanh lè), cánh đồng lúa (vàng óng/vàng khè), mái ngói (đỏ tươi/đỏ lòm), đàn cò (trắng muốt/trắng bệch).”?", "options": ["xanh ngắt – vàng óng – đỏ tươi – trắng muốt", "xanh lè – vàng khè – đỏ lòm – trắng bệch", "xanh ngắt – vàng khè – đỏ tươi – trắng bệch", "xanh lè – vàng óng – đỏ lòm – trắng muốt"], "answer": 0}, {"id": "D11_C11", "source": "Đề 11 – Câu 11", "topic": "4. Quy tắc viết hoa", "level": "Mức 3", "stem": "Câu nào viết ĐÚNG quy tắc viết hoa tất cả các tên riêng dưới đây?", "options": ["Hè vừa rồi, em và bạn Lan về quê ngoại ở huyện Ý Yên, tỉnh Nam Định, vẽ dòng sông Hồng chảy qua làng.", "Hè vừa rồi, em và bạn lan về quê ngoại ở huyện Ý yên, tỉnh Nam định, vẽ dòng sông Hồng chảy qua làng.", "Hè vừa rồi, em và bạn Lan về quê ngoại ở Huyện Ý Yên, Tỉnh Nam Định, vẽ dòng Sông hồng chảy qua làng.", "Hè vừa rồi, em và bạn Lan về quê ngoại ở huyện ý yên, tỉnh Nam Định, vẽ dòng sông hồng chảy qua làng."], "answer": 0}, {"id": "D12_C07", "source": "Đề 12 – Câu 7", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Các danh từ chỉ bộ phận của con gà trong câu “Chú gà trống có cái mào đỏ, đôi cánh rộng và cặp cựa nhọn.” là:", "options": ["mào, cánh, cựa", "đỏ, rộng, nhọn", "chú gà trống, đỏ, rộng", "cái, đôi, cặp"], "answer": 0}, {"id": "D12_C08", "source": "Đề 12 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Cần điền dấu câu nào vào ô trống và dấu đó có tác dụng gì?\nNó nổi gáy như thách thức:\n☐ Tao không sợ ai hết!", "options": ["Dấu gạch ngang – đánh dấu các ý liệt kê", "Dấu gạch ngang – đánh dấu lời nói của nhân vật", "Dấu phẩy – ngăn cách bộ phận câu", "Dấu gạch ngang – nối các từ trong liên danh"], "answer": 1}, {"id": "D12_C09", "source": "Đề 12 – Câu 9", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Câu nào viết lại câu “Con gà trống đứng trên bờ rào.” có sử dụng biện pháp nhân hoá?", "options": ["Con gà trống lông đỏ đứng trên bờ rào.", "Anh gà trống đứng hiên ngang trên bờ rào, ngắm nhìn cả xóm làng.", "Con gà trống to lớn đang đứng trên bờ rào tre.", "Trên bờ rào có một con gà trống đang đứng."], "answer": 1}, {"id": "D12_C10", "source": "Đề 12 – Câu 10", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Các từ “nỗi buồn, niềm mong ước” trong câu “Chú gà trống tơ mang nỗi buồn vì tiếng gáy cụt ngủn, nhưng niềm mong ước được gáy thật to vẫn còn nguyên.” thuộc từ loại nào?", "options": ["Động từ", "Tính từ", "Danh từ", "Từ chỉ trạng thái"], "answer": 2}, {"id": "D12_C11", "source": "Đề 12 – Câu 11", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các tính từ trong đoạn: “Gà trống nhà bà Hiến có bộ lông đen bóng, đôi chân cao, cái cổ ngắn. Tiếng gáy của nó còn non nớt, ngập ngừng.”?", "options": ["đen bóng, cao, ngắn, non nớt, ngập ngừng", "gà trống, đen bóng, cao, ngắn", "bộ lông, đôi chân, non nớt, ngập ngừng", "đen bóng, cái cổ, tiếng gáy, ngập ngừng"], "answer": 0}, {"id": "D13_C07", "source": "Đề 13 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Cặp từ nào KHÔNG cùng loại với các từ còn lại trong hai nhóm sau?\nNhóm a: gà mái, ấp, gà trống, gà con\nNhóm b: vàng óng, nhỏ xíu, ổ rơm, xinh xinh", "options": ["gà mái và vàng óng", "ấp và ổ rơm", "gà trống và nhỏ xíu", "gà con và xinh xinh"], "answer": 1}, {"id": "D13_C08", "source": "Đề 13 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong đoạn văn sau có tác dụng gì?\nGà con líu ríu hỏi mẹ:\n– Mẹ ơi, bên ngoài có gì thế ạ?", "options": ["Đánh dấu ý nghĩ của nhân vật", "Nối các từ trong một liên danh", "Đánh dấu lời nói của nhân vật", "Đánh dấu các ý liệt kê"], "answer": 2}, {"id": "D13_C09", "source": "Đề 13 – Câu 9", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Câu văn “Chú gà con có bộ lông vàng óng, đôi chân nhỏ xíu và cái mỏ xinh xinh.” có bao nhiêu tính từ?", "options": ["2 tính từ", "3 tính từ (vàng óng, nhỏ xíu, xinh xinh)", "4 tính từ", "5 tính từ"], "answer": 1}, {"id": "D13_C10", "source": "Đề 13 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Những câu nào dưới đây có sử dụng biện pháp nhân hoá?\na) Cái hoa chanh thức giấc.\nb) Tàu lá chuối lung lay.\nc) Chị gà mái mải miết ấp trứng.\nd) Cọng rơm vàng xoay xoay.", "options": ["Câu a và c", "Câu b và d", "Câu a và b", "Câu c và d"], "answer": 0}, {"id": "D13_C11", "source": "Đề 13 – Câu 11", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các danh từ trong câu “Gà mẹ dẫn đàn gà con ra vườn tìm sâu.”?", "options": ["gà mẹ, đàn gà con, vườn, sâu", "gà mẹ, dẫn, ra, tìm", "đàn gà con, tìm, sâu", "dẫn, vườn, sâu"], "answer": 0}, {"id": "D14_C07", "source": "Đề 14 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Cách xếp các tính từ “đen tuyền, nhanh nhẹn, tròn xoe, tinh nghịch, mượt mà, hiền lành” vào 2 nhóm nào đúng?", "options": ["Hình dáng/màu sắc: đen tuyền, tròn xoe, mượt mà | Tính nết: nhanh nhẹn, tinh nghịch, hiền lành", "Hình dáng/màu sắc: đen tuyền, nhanh nhẹn, tròn xoe | Tính nết: tinh nghịch, mượt mà, hiền lành", "Hình dáng/màu sắc: tròn xoe, tinh nghịch, mượt mà | Tính nết: đen tuyền, nhanh nhẹn, hiền lành", "Hình dáng/màu sắc: đen tuyền, hiền lành, mượt mà | Tính nết: nhanh nhẹn, tròn xoe, tinh nghịch"], "answer": 0}, {"id": "D14_C08", "source": "Đề 14 – Câu 8", "topic": "4. Quy tắc viết hoa", "level": "Mức 1", "stem": "Dòng nào viết đúng quy tắc viết hoa tên cơ quan trong câu: “Mỗi năm, Mun được đưa đi tiêm phòng ở Phòng khám thú y bình an.”?", "options": ["Phòng khám Thú y Bình An", "Phòng khám thú y Bình an", "Phòng Khám Thú Y Bình An", "phòng khám Thú y Bình An"], "answer": 0}, {"id": "D14_C09", "source": "Đề 14 – Câu 9", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Dòng nào dưới đây gồm các danh từ có trong câu “Ban ngày, Mun thích nằm cuộn tròn trên chiếc ghế mây.”?", "options": ["Mun, nằm, ghế mây", "thích, ghế mây, tròn", "ban ngày, cuộn tròn, Mun", "ban ngày, Mun, ghế mây"], "answer": 3}, {"id": "D14_C10", "source": "Đề 14 – Câu 10", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 2", "stem": "Trong đoạn “Mun rất thích ăn:\n– Cá kho;\n– Thịt gà;\n– Sữa tươi.”, các dấu gạch ngang có tác dụng gì?", "options": ["Đánh dấu lời nói của nhân vật", "Đánh dấu các ý liệt kê", "Nối các từ trong một liên danh", "Đánh dấu phần chú thích"], "answer": 1}, {"id": "D14_C11", "source": "Đề 14 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào dưới đây sử dụng biện pháp nhân hoá để nói về một con vật nuôi trong nhà?", "options": ["Chú mèo Mun có bộ lông đen tuyền rất mượt.", "Cậu mèo Mun ngồi chải chuốt bộ ria rồi chào em mỗi khi đi học về.", "Con chó nhà em ăn cơm rất khoẻ.", "Chú gà trống có cái mào màu đỏ tươi."], "answer": 1}, {"id": "D15_C07", "source": "Đề 15 – Câu 7", "topic": "4. Quy tắc viết hoa", "level": "Mức 1", "stem": "Dòng nào dưới đây viết đúng tên một trường học?", "options": ["Trường Đại học sư phạm Hà Nội", "Trường đại học Sư phạm Hà Nội", "Trường Đại học Sư phạm Hà Nội", "trường Đại học Sư phạm hà nội"], "answer": 2}, {"id": "D15_C08", "source": "Đề 15 – Câu 8", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Các danh từ chung có trong câu “Kí dùng chân kẹp bút viết lên vở.” là:", "options": ["chân, bút, vở", "Kí, chân, bút", "dùng, kẹp, viết", "Kí, bút, vở"], "answer": 0}, {"id": "D15_C09", "source": "Đề 15 – Câu 9", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Dòng nào chọn đúng 4 từ điền vào chỗ trống?\n“Kí là cậu bé rất (kiên trì/kiên cố). Cô giáo có đôi mắt (hiền hậu/hậu hĩnh). Nét chữ ngày càng (ngay ngắn/ngắn ngủi). Bố mẹ rất (tự hào/tự cao) về Kí.”", "options": ["kiên trì – hiền hậu – ngay ngắn – tự hào", "kiên cố – hậu hĩnh – ngắn ngủi – tự cao", "kiên trì – hậu hĩnh – ngay ngắn – tự cao", "kiên cố – hiền hậu – ngắn ngủi – tự hào"], "answer": 0}, {"id": "D15_C10", "source": "Đề 15 – Câu 10", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong đoạn văn sau có tác dụng gì?\nCô giáo nhẹ nhàng hỏi:\n– Em có muốn vào lớp học không?", "options": ["Đánh dấu các ý liệt kê", "Đánh dấu ý nghĩ của nhân vật", "Đánh dấu lời nói của nhân vật", "Nối các từ trong một liên danh"], "answer": 2}, {"id": "D15_C11", "source": "Đề 15 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào viết lại câu “Cây bút chì nằm trong hộp bút.” có sử dụng biện pháp nhân hoá?", "options": ["Cây bút chì màu vàng nằm gọn gàng trong hộp bút.", "Bạn bút chì đang nằm ngủ ngon lành trong ngôi nhà hộp bút ấm áp.", "Trong hộp bút có một cây bút chì mới tinh.", "Cây bút chì nằm cạnh cục tẩy trong hộp bút."], "answer": 1}, {"id": "D16_C07", "source": "Đề 16 – Câu 7", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Dòng nào gồm đủ 4 loại danh từ (chỉ người – chỉ vật – chỉ hiện tượng tự nhiên – chỉ thời gian) có trong bài “Nếu em là cánh chim”?", "options": ["thầy – cánh chim – gió – chiều", "núi – biển – nhà – lớp học", "bạn nhỏ – anh bộ đội – thầy – em", "đồng lúa – dòng sông – mây – phương xa"], "answer": 0}, {"id": "D16_C08", "source": "Đề 16 – Câu 8", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Trong khổ thơ “Nếu em là một cánh chim / Em bay vượt núi, đi tìm phương xa / Qua bao đồng lúa quê nhà / Nghe dòng sông nhỏ ngân nga câu hò.”, sự vật nào được nhân hoá?", "options": ["Núi cao", "Đồng lúa", "Dòng sông", "Phương xa"], "answer": 2}, {"id": "D16_C09", "source": "Đề 16 – Câu 9", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Trong câu “Cánh chim nhỏ bay qua cánh đồng xanh mướt, hót vang trên bầu trời trong xanh.”, cách phân loại nào đúng?", "options": ["Danh từ: cánh chim, cánh đồng, bầu trời | Động từ: bay, hót | Tính từ: nhỏ, xanh mướt, trong xanh", "Danh từ: bay, hót | Động từ: cánh chim, bầu trời | Tính từ: nhỏ, xanh mướt", "Danh từ: cánh chim, nhỏ | Động từ: bay, hót | Tính từ: cánh đồng, bầu trời", "Danh từ: cánh đồng, xanh mướt | Động từ: bay, hót | Tính từ: cánh chim, trong xanh"], "answer": 0}, {"id": "D16_C10", "source": "Đề 16 – Câu 10", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Cần điền dấu câu nào vào các ô trống sau và dấu đó có tác dụng gì?\nCánh chim nhỏ chở theo:\n☐ Lời chúc gửi các bạn nhỏ;\n☐ Bao mơ ước đẹp;\n☐ Tình mến yêu quê hương.", "options": ["Dấu gạch ngang – đánh dấu lời nói của nhân vật", "Dấu gạch ngang – đánh dấu các ý liệt kê", "Dấu gạch ngang – nối các từ trong một liên danh", "Dấu chấm phẩy – ngăn cách các vế câu"], "answer": 1}, {"id": "D16_C11", "source": "Đề 16 – Câu 11", "topic": "2. Động từ", "level": "Mức 3", "stem": "Câu nào nói về cánh chim đang bay có sử dụng ÍT NHẤT HAI động từ?", "options": ["Cánh chim nhỏ xinh trên bầu trời xanh.", "Cánh chim sải rộng, bay lượn và hót vang giữa bầu trời.", "Bầu trời hôm nay thật trong xanh và cao rộng.", "Bộ lông của chú chim thật mượt mà, óng ả."], "answer": 1}, {"id": "D17_C07", "source": "Đề 17 – Câu 7", "topic": "6. Biện pháp nhân hóa", "level": "Mức 1", "stem": "Những từ ngữ nào cho thấy chú vịt con được nhân hoá trong câu “Vịt con buồn bã, lặng lẽ bỏ đi và thầm nghĩ về đàn thiên nga.”?", "options": ["vịt con, đàn thiên nga", "buồn bã, thầm nghĩ", "bỏ đi, đàn thiên nga", "vịt con, bỏ đi"], "answer": 1}, {"id": "D17_C08", "source": "Đề 17 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong đoạn văn sau có tác dụng gì?\nVịt mẹ phiền lòng thốt lên:\n– Giá như con không phải là con của ta!", "options": ["Đánh dấu các ý liệt kê", "Nối các từ trong một liên danh", "Đánh dấu lời nói của nhân vật", "Đánh dấu ý nghĩ của nhân vật"], "answer": 2}, {"id": "D17_C09", "source": "Đề 17 – Câu 9", "topic": "2. Động từ", "level": "Mức 1", "stem": "Câu văn “Chú vịt con chạy, bơi rồi lặn giữa hồ.” có bao nhiêu động từ?", "options": ["2 động từ", "3 động từ (chạy, bơi, lặn)", "4 động từ", "5 động từ"], "answer": 1}, {"id": "D17_C10", "source": "Đề 17 – Câu 10", "topic": "4. Quy tắc viết hoa", "level": "Mức 2", "stem": "Câu nào viết ĐÚNG các danh từ riêng trong câu: “Chủ nhật, chị lan đưa em ra hồ tây ngắm thiên nga.”?", "options": ["Chủ nhật, chị Lan đưa em ra hồ Tây ngắm thiên nga.", "Chủ nhật, chị Lan đưa em ra Hồ tây ngắm thiên nga.", "Chủ nhật, chị lan đưa em ra Hồ Tây ngắm thiên nga.", "Chủ Nhật, chị Lan đưa em ra hồ tây ngắm thiên nga."], "answer": 0}, {"id": "D17_C11", "source": "Đề 17 – Câu 11", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các tính từ trong câu “Thiên nga con có bộ lông trắng muốt, chiếc cổ cao và đôi cánh mềm mại.”?", "options": ["trắng muốt, cao, mềm mại", "bộ lông, chiếc cổ, đôi cánh", "thiên nga, trắng muốt, cao", "trắng muốt, chiếc cổ, mềm mại"], "answer": 0}, {"id": "D18_C07", "source": "Đề 18 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Các tính từ có trong câu “Chú sóc nhỏ nhắn, nhanh nhẹn và rất đáng yêu.” là:", "options": ["nhỏ nhắn, nhanh nhẹn, đáng yêu", "chú sóc, nhỏ nhắn, nhanh nhẹn", "nhỏ nhắn, và, rất", "chú sóc, rất, đáng yêu"], "answer": 0}, {"id": "D18_C08", "source": "Đề 18 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Cần điền dấu câu nào vào ô trống và dấu đó có tác dụng gì?\n“Hè này, em theo bố đi chuyến xe Hà Nội ☐ Thái Nguyên về thăm chú sóc.”", "options": ["Dấu gạch ngang – đánh dấu lời nói của nhân vật", "Dấu gạch ngang – nối các từ trong một liên danh", "Dấu gạch ngang – đánh dấu các ý liệt kê", "Dấu phẩy – ngăn cách các từ ngữ"], "answer": 1}, {"id": "D18_C09", "source": "Đề 18 – Câu 9", "topic": "4. Quy tắc viết hoa", "level": "Mức 1", "stem": "Dòng nào dưới đây viết đúng tên một cơ quan?", "options": ["Vườn Quốc Gia Cúc Phương", "Vườn quốc gia Cúc Phương", "vườn quốc gia cúc phương", "Vườn quốc gia cúc Phương"], "answer": 1}, {"id": "D18_C10", "source": "Đề 18 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Trong câu “Ông em bảo sóc là người bạn của khu vườn.”, chú sóc được nhân hoá bằng cách nào?", "options": ["Gọi chú sóc bằng từ ngữ dùng để gọi người.", "Tả chú sóc bằng từ ngữ dùng để tả người.", "Trò chuyện với chú sóc như với người.", "So sánh chú sóc với một con vật khác."], "answer": 0}, {"id": "D18_C11", "source": "Đề 18 – Câu 11", "topic": "2. Động từ", "level": "Mức 3", "stem": "Trong câu “Em không bắt chim, luôn bảo vệ và cho các con vật nhỏ ăn.”, các động từ là:", "options": ["bắt, bảo vệ, cho, ăn", "em, chim, con vật", "không, luôn, nhỏ", "chim, bảo vệ, nhỏ"], "answer": 0}, {"id": "D19_C07", "source": "Đề 19 – Câu 7", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Cặp danh từ nào gồm 1 danh từ chỉ người và 1 danh từ chỉ đồ vật có trong bài “Khối đá bị bỏ quên”?", "options": ["nhà điêu khắc – cái búa", "khối đá – ngọn đèn dầu", "bức tượng – chàng trai", "thành phố – mái tóc"], "answer": 0}, {"id": "D19_C08", "source": "Đề 19 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong đoạn văn sau có tác dụng gì?\nAi đi qua cũng lắc đầu:\n– Khối đá hỏng rồi, chẳng làm được gì đâu!", "options": ["Nối các từ trong một liên danh", "Đánh dấu các ý liệt kê", "Đánh dấu ý nghĩ của nhân vật", "Đánh dấu lời nói của nhân vật"], "answer": 3}, {"id": "D19_C09", "source": "Đề 19 – Câu 9", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Câu nào viết lại câu “Ánh nắng chiếu vào bức tượng.” có sử dụng biện pháp nhân hoá?", "options": ["Ánh nắng vàng rực chiếu vào bức tượng đá.", "Nàng nắng dịu dàng ôm ấp, vuốt ve bức tượng chàng trai.", "Buổi sáng, ánh nắng chiếu sáng cả bức tượng.", "Ánh nắng chiếu vào bức tượng làm nó sáng lấp lánh."], "answer": 1}, {"id": "D19_C10", "source": "Đề 19 – Câu 10", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 2", "stem": "Từ nào dưới đây là danh từ?", "options": ["niềm tin", "chăm chỉ", "kiên trì", "miệt mài"], "answer": 0}, {"id": "D19_C11", "source": "Đề 19 – Câu 11", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các tính từ trong đoạn: “Bức tượng chàng trai rất đẹp. Chàng trai có dáng người cao lớn, khoẻ mạnh. Gương mặt chàng hiền hậu, đôi mắt sáng ngời.”?", "options": ["đẹp, cao lớn, khoẻ mạnh, hiền hậu, sáng ngời", "bức tượng, đẹp, cao lớn, khoẻ mạnh", "chàng trai, hiền hậu, đôi mắt, sáng ngời", "rất, cao lớn, gương mặt, sáng ngời"], "answer": 0}, {"id": "D20_C07", "source": "Đề 20 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Trong câu “Bạn nhỏ khéo léo cắt vỏ hộp sữa, dán thành chiếc ô tô xinh xắn.”, cách phân loại nào đúng?", "options": ["Danh từ: bạn nhỏ, vỏ hộp sữa, ô tô | Động từ: cắt, dán | Tính từ: khéo léo, xinh xắn", "Danh từ: cắt, dán | Động từ: khéo léo, xinh xắn | Tính từ: vỏ hộp sữa, ô tô", "Danh từ: bạn nhỏ, khéo léo | Động từ: cắt, dán | Tính từ: vỏ hộp sữa, xinh xắn", "Danh từ: vỏ hộp sữa, xinh xắn | Động từ: cắt, dán | Tính từ: bạn nhỏ, khéo léo"], "answer": 0}, {"id": "D20_C08", "source": "Đề 20 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Cần điền dấu câu nào vào các ô trống sau và dấu đó có tác dụng gì?\nBạn nhỏ đã làm được nhiều đồ chơi:\n☐ Ô tô hộp sữa;\n☐ Chú gà lõi giấy;\n☐ Chong chóng chai nhựa.", "options": ["Dấu gạch ngang – đánh dấu lời nói của nhân vật", "Dấu gạch ngang – đánh dấu các ý liệt kê", "Dấu gạch ngang – nối các từ trong một liên danh", "Dấu hai chấm – báo hiệu bộ phận giải thích"], "answer": 1}, {"id": "D20_C09", "source": "Đề 20 – Câu 9", "topic": "2. Động từ", "level": "Mức 1", "stem": "Câu văn “Em cắt vỏ hộp, dán bánh xe rồi tô màu cho ô tô.” có bao nhiêu động từ?", "options": ["1 động từ", "2 động từ", "3 động từ (cắt, dán, tô)", "4 động từ"], "answer": 2}, {"id": "D20_C10", "source": "Đề 20 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Trong câu thơ “Hoá thành chong chóng, gió trêu quay tròn”, sự vật nào được nhân hoá?", "options": ["Chai nhựa", "Chong chóng", "Ngọn gió", "Cánh nhựa"], "answer": 2}, {"id": "D20_C11", "source": "Đề 20 – Câu 11", "topic": "4. Quy tắc viết hoa", "level": "Mức 3", "stem": "Câu nào viết ĐÚNG quy tắc viết hoa tất cả các tên riêng dưới đây?", "options": ["Bạn Hoa và bạn Nam mang ô tô hộp sữa đến dự hội thi ở Trường Tiểu học Lê Lợi.", "Bạn hoa và bạn Nam mang ô tô hộp sữa đến dự hội thi ở trường Tiểu học Lê Lợi.", "Bạn Hoa và bạn nam mang ô tô hộp sữa đến dự hội thi ở Trường tiểu học Lê lợi.", "Bạn Hoa và bạn Nam mang ô tô hộp sữa đến dự hội thi ở Trường Tiểu Học Lê Lợi."], "answer": 0}, {"id": "D21_C07", "source": "Đề 21 – Câu 7", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Các danh từ chỉ bộ phận cơ thể của Dế Mèn trong câu “Đôi càng mẫm bóng, đôi cánh dài và sợi râu uốn cong.” là:", "options": ["càng, cánh, râu", "mẫm bóng, dài, uốn cong", "đôi, sợi, và", "càng, mẫm bóng, dài"], "answer": 0}, {"id": "D21_C08", "source": "Đề 21 – Câu 8", "topic": "2. Động từ", "level": "Mức 1", "stem": "Các động từ có trong câu “Dế Mèn vỗ cánh, vuốt râu rồi nhảy lên ngọn cỏ.” là:", "options": ["vỗ, vuốt, nhảy", "Dế Mèn, cánh, râu", "cánh, vuốt, ngọn cỏ", "vỗ, râu, lên"], "answer": 0}, {"id": "D21_C09", "source": "Đề 21 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong câu “Chuyến xe khách Hà Nội – Hải Phòng chở đầy những người đi nghỉ mát.” có tác dụng gì?", "options": ["Đánh dấu các ý liệt kê", "Đánh dấu lời nói của nhân vật", "Nối các từ trong một liên danh", "Đánh dấu ý nghĩ của nhân vật"], "answer": 2}, {"id": "D21_C10", "source": "Đề 21 – Câu 10", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Cặp tính từ nào thích hợp để điền vào câu: “Dế Mèn có đôi càng (……) và hai chiếc răng (……).”?", "options": ["mẫm bóng / đen nhánh", "mềm nhũn / đen đủi", "mẫm bóng / đen đủi", "mềm nhũn / đen nhánh"], "answer": 0}, {"id": "D21_C11", "source": "Đề 21 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào dưới đây sử dụng biện pháp nhân hoá để nói về một con vật nhỏ trong vườn?", "options": ["Con kiến đang bò trên thân cây nhãn.", "Chị ong nâu chăm chỉ đi tìm mật hoa từ sáng sớm.", "Con bướm có đôi cánh màu vàng rất đẹp.", "Chú sâu xanh đang ăn lá non trên cành."], "answer": 1}, {"id": "D22_C07", "source": "Đề 22 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Trong câu “Mây có bộ lông trắng muốt, cái mũi hồng hồng, đôi tai dài và cái đuôi ngắn, tròn.”, cách xếp tính từ nào đúng?", "options": ["Màu sắc: trắng muốt, hồng hồng | Hình dáng, kích thước: dài, ngắn, tròn", "Màu sắc: trắng muốt, dài | Hình dáng, kích thước: hồng hồng, ngắn, tròn", "Màu sắc: hồng hồng, tròn | Hình dáng, kích thước: trắng muốt, dài, ngắn", "Màu sắc: bộ lông, trắng muốt | Hình dáng, kích thước: đôi tai, dài, ngắn"], "answer": 0}, {"id": "D22_C08", "source": "Đề 22 – Câu 8", "topic": "2. Động từ", "level": "Mức 1", "stem": "Câu văn “Mây nhảy ra sân, chạy quanh gốc khế rồi gặm cỏ non.” có bao nhiêu động từ?", "options": ["2 động từ", "3 động từ (nhảy, chạy, gặm)", "4 động từ", "5 động từ"], "answer": 1}, {"id": "D22_C09", "source": "Đề 22 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Cần điền dấu câu nào vào ô trống và dấu đó có tác dụng gì?\nMỗi sáng, em mở cửa chuồng và gọi:\n☐ Mây ơi, ra ăn sáng nào!", "options": ["Dấu gạch ngang – đánh dấu lời nói của nhân vật", "Dấu gạch ngang – đánh dấu các ý liệt kê", "Dấu gạch ngang – nối các từ trong một liên danh", "Dấu chấm than – bộc lộ cảm xúc"], "answer": 0}, {"id": "D22_C10", "source": "Đề 22 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Những từ ngữ nào dùng để nhân hoá chú thỏ trong câu “Mây là người bạn nhỏ, sáng nào cũng vểnh tai chào em.”?", "options": ["người bạn nhỏ, chào", "sáng nào, vểnh tai", "Mây, sáng nào", "vểnh tai, em"], "answer": 0}, {"id": "D22_C11", "source": "Đề 22 – Câu 11", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 3", "stem": "Cặp danh từ nào có trong bài “Chú thỏ Mây” gồm 1 danh từ chỉ vật và 1 danh từ chỉ thời gian?", "options": ["cà rốt – buổi sáng", "chú thỏ – khu vườn", "bộ lông – đôi tai", "em – bố"], "answer": 0}, {"id": "D23_C07", "source": "Đề 23 – Câu 7", "topic": "4. Quy tắc viết hoa", "level": "Mức 2", "stem": "Trong câu chuyện “Bút Chì và những người bạn”, các từ Bút Chì, Thước Kẻ, Tẩy, Hộp Màu được viết hoa vì sao?", "options": ["Vì đó là những từ đứng ở đầu câu.", "Vì đó là tên chung của đồ dùng học tập.", "Vì đó là tên các cơ quan, tổ chức.", "Vì đó là tên riêng của các nhân vật truyện."], "answer": 3}, {"id": "D23_C08", "source": "Đề 23 – Câu 8", "topic": "2. Động từ", "level": "Mức 1", "stem": "Các động từ có trong câu “Bảo mở hộp bút, lấy Bút Chì ra và vẽ một ngôi nhà.” là:", "options": ["mở, lấy, vẽ", "Bảo, hộp bút, ngôi nhà", "mở, Bút Chì, nhà", "lấy, ra, một"], "answer": 0}, {"id": "D23_C09", "source": "Đề 23 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong đoạn văn sau có tác dụng gì?\nBút Chì cuống quýt kêu lên:\n– Làm sao bây giờ?", "options": ["Đánh dấu lời nói của nhân vật", "Đánh dấu các ý liệt kê", "Đánh dấu ý nghĩ của nhân vật", "Nối các từ trong một liên danh"], "answer": 0}, {"id": "D23_C10", "source": "Đề 23 – Câu 10", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Dòng nào gồm toàn tính từ thích hợp để điền vào câu:\n“Ngôi nhà trong tranh có mái ngói ……, bức tường ……, khu vườn ……, ô cửa sổ …… .”?", "options": ["đỏ tươi – vàng nhạt – xanh mát – xinh xắn", "chạy nhảy – cao lớn – học tập – vui vẻ", "mái ngói – bức tường – khu vườn – cửa sổ", "vẽ – tô – xoá – kẻ"], "answer": 0}, {"id": "D23_C11", "source": "Đề 23 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào viết lại câu “Chiếc gọt bút chì nằm trong góc hộp bút.” có sử dụng biện pháp nhân hoá?", "options": ["Chiếc gọt bút chì màu xanh nằm trong góc hộp bút.", "Bạn gọt bút chì lặng lẽ ngồi nghỉ ở góc hộp bút, chờ giúp đỡ Bút Chì.", "Trong góc hộp bút có một chiếc gọt bút chì nhỏ.", "Chiếc gọt bút chì nằm ngay cạnh cục tẩy trắng."], "answer": 1}, {"id": "D24_C07", "source": "Đề 24 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Cặp từ nào KHÔNG cùng loại với các từ còn lại trong hai nhóm sau?\nNhóm a: nồi, chổi, quét, điếu\nNhóm b: đỏ rực, ông trời, đám mây, cây tre", "options": ["nồi và ông trời", "quét và đỏ rực", "chổi và đám mây", "điếu và cây tre"], "answer": 1}, {"id": "D24_C08", "source": "Đề 24 – Câu 8", "topic": "2. Động từ", "level": "Mức 1", "stem": "Các động từ có trong hai câu thơ “Bố em xách điếu đi cày / Mẹ em tát nước, nắng đầy trong khau” là:", "options": ["xách, đi, cày, tát", "bố, mẹ, điếu, nước", "xách, nắng, đầy, khau", "điếu, cày, nước, khau"], "answer": 0}, {"id": "D24_C09", "source": "Đề 24 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Những câu nào có dấu gạch ngang dùng để nối các từ trong một liên danh?\na) Bà dặn: – Cháu nhớ cho gà ăn nhé!\nb) Chuyến tàu Bắc – Nam chạy qua quê em.\nc) Bố hỏi: – Con dậy chưa?\nd) Nhà em đi tuyến xe Hà Nội – Hải Dương.", "options": ["Câu a và c", "Câu b và d", "Câu a và b", "Câu c và d"], "answer": 1}, {"id": "D24_C10", "source": "Đề 24 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Trong hai câu thơ “Chị tre chải tóc bên ao / Nàng mây áo trắng ghé vào soi gương”, những sự vật nào được nhân hoá và bằng cách nào?", "options": ["Cây tre và đám mây – gọi và tả bằng từ ngữ dùng cho người (chị, nàng, chải tóc, mặc áo, soi gương).", "Cái ao và chiếc gương – tả bằng từ ngữ chỉ màu sắc.", "Cây tre và cái ao – trò chuyện như với người.", "Đám mây – so sánh với chiếc áo trắng."], "answer": 0}, {"id": "D24_C11", "source": "Đề 24 – Câu 11", "topic": "4. Quy tắc viết hoa", "level": "Mức 3", "stem": "Câu nào viết ĐÚNG quy tắc viết hoa tất cả các tên riêng dưới đây?", "options": ["Nhà thơ Trần Đăng Khoa quê ở làng Trực Trì, huyện Nam Sách, tỉnh Hải Dương.", "Nhà thơ Trần đăng Khoa quê ở làng Trực trì, huyện Nam sách, tỉnh Hải dương.", "Nhà thơ trần đăng khoa quê ở làng Trực Trì, huyện Nam Sách, tỉnh Hải Dương.", "Nhà thơ Trần Đăng Khoa quê ở Làng Trực Trì, Huyện Nam Sách, Tỉnh Hải dương."], "answer": 0}, {"id": "D25_C07", "source": "Đề 25 – Câu 7", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong câu “– Tôi muốn được trở lại làm thợ rèn ở làng!” có tác dụng gì?", "options": ["Đánh dấu ý nghĩ của nhân vật", "Nối các từ trong một liên danh", "Đánh dấu các ý liệt kê", "Đánh dấu lời nói của nhân vật"], "answer": 3}, {"id": "D25_C08", "source": "Đề 25 – Câu 8", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Trong câu “Bên lò rèn đỏ rực, chàng thợ quai búa trên đe, tiếng búa vang giòn.”, cách phân loại nào đúng?", "options": ["Danh từ: lò rèn, chàng thợ, búa, đe | Động từ: quai, vang | Tính từ: đỏ rực, giòn", "Danh từ: quai, vang | Động từ: đỏ rực, giòn | Tính từ: lò rèn, búa", "Danh từ: lò rèn, đỏ rực | Động từ: chàng thợ, quai | Tính từ: búa, giòn", "Danh từ: chàng thợ, đe | Động từ: đỏ rực, quai | Tính từ: lò rèn, vang"], "answer": 0}, {"id": "D25_C09", "source": "Đề 25 – Câu 9", "topic": "4. Quy tắc viết hoa", "level": "Mức 1", "stem": "Dòng nào dưới đây viết đúng tên một tổ chức?", "options": ["Hội làm vườn Việt Nam", "Hội Làm vườn Việt Nam", "Hội Làm Vườn Việt Nam", "hội Làm vườn Việt Nam"], "answer": 1}, {"id": "D25_C10", "source": "Đề 25 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Những câu nào dưới đây có sử dụng biện pháp nhân hoá?\na) Chiếc búa hăng hái nhảy múa trên đe.\nb) Lò rèn đỏ rực suốt cả ngày.\nc) Bác cuốc mới ra lò cười tươi rói.\nd) Tiếng búa leng keng vang khắp làng.", "options": ["Câu a và c", "Câu b và d", "Câu a và b", "Câu c và d"], "answer": 0}, {"id": "D25_C11", "source": "Đề 25 – Câu 11", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các danh từ trong câu “Chàng thợ rèn đặt thanh sắt lên đe, cầm búa gõ thật đều.”?", "options": ["chàng thợ rèn, thanh sắt, đe, búa", "đặt, cầm, gõ, đều", "chàng thợ rèn, đặt, đe, búa", "thanh sắt, lên, cầm, búa"], "answer": 0}, {"id": "D26_C07", "source": "Đề 26 – Câu 7", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Các danh từ chỉ đồ vật có trong câu “Em vẽ chiếc ô, đôi gậy và cái máy hút rác vào cuốn sổ nhỏ.” là:", "options": ["ô, gậy, máy hút rác, sổ", "em, vẽ, nhỏ", "chiếc, đôi, cái, cuốn", "vẽ, ô, gậy, nhỏ"], "answer": 0}, {"id": "D26_C08", "source": "Đề 26 – Câu 8", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Cặp từ nào KHÔNG cùng loại với các từ còn lại trong hai nhóm sau?\nNhóm a: vui vẻ, hăng say, niềm say mê, chăm chỉ\nNhóm b: sự tự tin, tự tin, mạnh dạn, dũng cảm", "options": ["vui vẻ và tự tin", "niềm say mê và sự tự tin", "hăng say và mạnh dạn", "chăm chỉ và dũng cảm"], "answer": 1}, {"id": "D26_C09", "source": "Đề 26 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Cần điền dấu câu nào vào các ô trống sau và dấu đó có tác dụng gì?\nBạn nhỏ mơ ước sáng chế:\n☐ Chiếc ô diệu kì;\n☐ Đôi gậy biết đường;\n☐ Chiếc máy hút rác.", "options": ["Dấu gạch ngang – đánh dấu lời nói của nhân vật", "Dấu gạch ngang – đánh dấu các ý liệt kê", "Dấu gạch ngang – nối các từ trong một liên danh", "Dấu phẩy – ngăn cách các từ ngữ"], "answer": 1}, {"id": "D26_C10", "source": "Đề 26 – Câu 10", "topic": "2. Động từ", "level": "Mức 1", "stem": "Dòng nào dưới đây gồm các động từ có trong câu “Mỗi chiều, em học bài, đọc sách rồi thả diều.”?", "options": ["chiều, học, sách", "học, đọc, thả", "bài, sách, diều", "đọc, sách, diều"], "answer": 1}, {"id": "D26_C11", "source": "Đề 26 – Câu 11", "topic": "4. Quy tắc viết hoa", "level": "Mức 3", "stem": "Câu nào viết ĐÚNG quy tắc viết hoa tất cả các tên riêng dưới đây?", "options": ["Bạn Mai và bạn Hùng học ở Trường Tiểu học Quang Trung, thành phố Huế.", "Bạn mai và bạn Hùng học ở trường Tiểu học Quang trung, thành phố Huế.", "Bạn Mai và bạn hùng học ở Trường Tiểu Học Quang Trung, Thành Phố Huế.", "Bạn Mai và bạn Hùng học ở trường tiểu học Quang Trung, thành phố huế."], "answer": 0}, {"id": "D27_C07", "source": "Đề 27 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Các tính từ có trong câu “Bác trâu to lớn, vạm vỡ, có đôi mắt hiền lành và bộ da đen bóng.” là:", "options": ["to lớn, vạm vỡ, hiền lành, đen bóng", "bác trâu, đôi mắt, bộ da", "to lớn, đôi mắt, đen bóng", "vạm vỡ, có, hiền lành, da"], "answer": 0}, {"id": "D27_C08", "source": "Đề 27 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Các dấu gạch ngang trong đoạn văn sau có tác dụng gì?\nÔng dặn em khi đi chăn trâu:\n– Cho trâu ăn no cỏ non;\n– Dắt trâu đi uống nước;\n– Về nhà trước khi trời tối.", "options": ["Đánh dấu lời nói của nhân vật", "Nối các từ trong một liên danh", "Đánh dấu các ý liệt kê", "Đánh dấu ý nghĩ của nhân vật"], "answer": 2}, {"id": "D27_C09", "source": "Đề 27 – Câu 9", "topic": "2. Động từ", "level": "Mức 2", "stem": "Dòng nào dưới đây gồm toàn động từ?", "options": ["cày, kéo, gặm", "hiền, cày, ruộng", "trâu, kéo, cong", "sừng, gặm, chăm"], "answer": 0}, {"id": "D27_C10", "source": "Đề 27 – Câu 10", "topic": "4. Quy tắc viết hoa", "level": "Mức 2", "stem": "Dòng nào viết đúng quy tắc viết hoa tên hợp tác xã trong câu: “Ông em là xã viên của hợp tác xã nông nghiệp yên phú.”?", "options": ["Hợp tác xã nông nghiệp Yên Phú", "Hợp tác xã Nông nghiệp Yên Phú", "Hợp Tác Xã Nông Nghiệp Yên Phú", "hợp tác xã Nông nghiệp Yên phú"], "answer": 1}, {"id": "D27_C11", "source": "Đề 27 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào viết lại câu “Con trâu kéo cày trên ruộng.” có sử dụng biện pháp nhân hoá?", "options": ["Con trâu đen đang kéo cày trên ruộng lúa.", "Bác trâu cần mẫn kéo cày trên ruộng, chẳng hề kêu ca vất vả.", "Con trâu rất khoẻ nên kéo cày rất nhanh.", "Trên ruộng có một con trâu đang kéo cày."], "answer": 1}, {"id": "D28_C07", "source": "Đề 28 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Cặp từ nào KHÔNG cùng loại với các từ còn lại trong hai nhóm sau?\nNhóm a: quả táo, ngắt, cành sồi, miếng bánh\nNhóm b: tham lam, sung sướng, nhà vua, khủng khiếp", "options": ["quả táo và tham lam", "ngắt và nhà vua", "cành sồi và sung sướng", "miếng bánh và khủng khiếp"], "answer": 1}, {"id": "D28_C08", "source": "Đề 28 – Câu 8", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Những câu nào có dấu gạch ngang dùng để đánh dấu lời nói của nhân vật?\na) Thần phán: – Nhà ngươi hãy đến sông Pác-tôn.\nb) Trận đấu Việt Nam – Hy Lạp rất hay.\nc) Vua cầu khẩn: – Xin Thần tha tội cho tôi!\nd) Chuyến bay Hà Nội – A-ten cất cánh lúc 8 giờ.", "options": ["Câu a và c", "Câu b và d", "Câu a và b", "Câu c và d"], "answer": 0}, {"id": "D28_C09", "source": "Đề 28 – Câu 9", "topic": "2. Động từ", "level": "Mức 1", "stem": "Câu văn “Bọn đầy tớ dọn bàn, bưng thức ăn rồi rót nước mời nhà vua.” có bao nhiêu động từ?", "options": ["1 động từ", "2 động từ", "3 động từ", "4 động từ (dọn, bưng, rót, mời)"], "answer": 3}, {"id": "D28_C10", "source": "Đề 28 – Câu 10", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 2", "stem": "Cặp tính từ nào thích hợp để điền vào hai câu sau?\n“Cung điện của vua Mi-đát (……). Cành sồi bằng vàng (……).”", "options": ["lộng lẫy / sáng chói", "lộng gió / chói tai", "lộng lẫy / chói tai", "lộng gió / sáng chói"], "answer": 0}, {"id": "D28_C11", "source": "Đề 28 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào dưới đây sử dụng biện pháp nhân hoá để nói về dòng sông Pác-tôn?", "options": ["Dòng sông Pác-tôn chảy hiền hoà qua thung lũng.", "Dòng sông Pác-tôn rộng lớn và có làn nước trong xanh.", "Dòng sông Pác-tôn dịu dàng ôm ấp, rửa sạch lòng tham cho vua Mi-đát.", "Vua Mi-đát đã đến dòng sông Pác-tôn theo lời thần dặn."], "answer": 2}, {"id": "D29_C07", "source": "Đề 29 – Câu 7", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Dấu gạch ngang trong câu “Học trò cũ đi chuyến tàu Hà Nội – Lào Cai về thăm cô Hạnh nhân ngày 20 tháng 11.” có tác dụng gì?", "options": ["Đánh dấu lời nói của nhân vật", "Đánh dấu các ý liệt kê", "Đánh dấu ý nghĩ của nhân vật", "Nối các từ trong một liên danh"], "answer": 3}, {"id": "D29_C08", "source": "Đề 29 – Câu 8", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 1", "stem": "Trong câu “Hà đặt tấm thiệp lên bàn cô Hạnh, giữa những bó hoa.”, cách phân loại danh từ nào đúng?", "options": ["Danh từ chung: tấm thiệp, bàn, cô, bó hoa | Danh từ riêng: Hà, Hạnh", "Danh từ chung: Hà, Hạnh | Danh từ riêng: tấm thiệp, bàn, hoa", "Danh từ chung: đặt, tấm thiệp, bàn | Danh từ riêng: Hà, cô Hạnh", "Danh từ chung: tấm thiệp, giữa, hoa | Danh từ riêng: Hà, Hạnh"], "answer": 0}, {"id": "D29_C09", "source": "Đề 29 – Câu 9", "topic": "2. Động từ", "level": "Mức 1", "stem": "Các động từ có trong câu “Hà nhặt hoa, ép lá rồi dán lên tấm bìa trắng.” là:", "options": ["nhặt, ép, dán", "Hà, hoa, lá", "tấm bìa, trắng, ép", "nhặt, hoa, dán"], "answer": 0}, {"id": "D29_C10", "source": "Đề 29 – Câu 10", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Những câu nào dưới đây có sử dụng biện pháp nhân hoá?\na) Tấm thiệp nhỏ rụt rè nằm giữa những bó hoa.\nb) Những bông cúc vàng như những chiếc cúc áo.\nc) Chiếc lá bàng đỏ thắm, mỏng manh.\nd) Khóm cúc trong vườn mỉm cười chào Hà.", "options": ["Câu a và d", "Câu b và c", "Câu a và b", "Câu c và d"], "answer": 0}, {"id": "D29_C11", "source": "Đề 29 – Câu 11", "topic": "6. Biện pháp nhân hóa", "level": "Mức 3", "stem": "Câu nào viết lại câu “Tấm thiệp nằm trên bàn cô giáo.” có sử dụng biện pháp nhân hoá?", "options": ["Tấm thiệp hoa lá nằm ngay ngắn trên bàn cô giáo.", "Tấm thiệp nhỏ khẽ mỉm cười, rụt rè nằm chờ cô giáo trên mặt bàn.", "Trên bàn cô giáo có một tấm thiệp rất đẹp.", "Tấm thiệp màu trắng nằm cạnh bó hoa hồng trên bàn cô giáo."], "answer": 1}, {"id": "D30_C07", "source": "Đề 30 – Câu 7", "topic": "3. Tính từ & Phân loại từ loại", "level": "Mức 1", "stem": "Cách xếp các tính từ “xanh, nhỏ, vàng, cao, hồng, bé xíu” vào 2 nhóm nào đúng?", "options": ["Màu sắc: xanh, vàng, hồng | Kích thước: nhỏ, cao, bé xíu", "Màu sắc: xanh, nhỏ, vàng | Kích thước: cao, hồng, bé xíu", "Màu sắc: vàng, cao, hồng | Kích thước: xanh, nhỏ, bé xíu", "Màu sắc: xanh, hồng, bé xíu | Kích thước: nhỏ, vàng, cao"], "answer": 0}, {"id": "D30_C08", "source": "Đề 30 – Câu 8", "topic": "6. Biện pháp nhân hóa", "level": "Mức 2", "stem": "Trong khổ thơ “Sáng sáng em ra tưới / Từng gáo nước mát lành / Ông mặt trời thức giấc / Gửi nắng vàng long lanh.”, sự vật nào được nhân hoá?", "options": ["Gáo nước mát", "Nắng vàng", "Ông mặt trời", "Hạt đậu nhỏ"], "answer": 2}, {"id": "D30_C09", "source": "Đề 30 – Câu 9", "topic": "5. Dấu gạch ngang & Tác dụng", "level": "Mức 1", "stem": "Cần điền dấu câu nào vào ô trống và dấu đó có tác dụng gì?\nThấy mầm đậu xanh non, em reo lên:\n☐ Mẹ ơi, hạt đậu nảy mầm rồi!", "options": ["Dấu gạch ngang – đánh dấu lời nói của nhân vật", "Dấu gạch ngang – đánh dấu các ý liệt kê", "Dấu gạch ngang – nối các từ trong một liên danh", "Dấu phẩy – ngăn cách các từ ngữ"], "answer": 0}, {"id": "D30_C10", "source": "Đề 30 – Câu 10", "topic": "2. Động từ", "level": "Mức 2", "stem": "Cặp động từ nào thích hợp để điền vào câu: “Mỗi sáng, em (tưới / rót) nước cho cây đậu. Chẳng bao lâu, hạt đậu đã (nảy / nở) mầm.”?", "options": ["tưới / nảy", "rót / nở", "tưới / nở", "rót / nảy"], "answer": 0}, {"id": "D30_C11", "source": "Đề 30 – Câu 11", "topic": "1. Danh từ (Chung & Riêng)", "level": "Mức 3", "stem": "Dòng nào liệt kê ĐẦY ĐỦ các danh từ trong đoạn: “Buổi sáng, mẹ tưới nước cho cây đậu. Lá đậu xanh mướt dưới nắng.”?", "options": ["buổi sáng, mẹ, nước, cây đậu, lá đậu, nắng", "mẹ, tưới, cây đậu, xanh mướt", "buổi sáng, tưới, lá đậu, dưới", "mẹ, nước, xanh mướt, nắng"], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>

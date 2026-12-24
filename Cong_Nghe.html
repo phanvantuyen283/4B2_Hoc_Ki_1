@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Công Nghệ Lớp 4 – Ôn Tập Cuối Học Kì I (KNTT)</title>
+<style>
+  :root {
+    --bg: #001d2e;
+    --card: #062a3f;
+    --card-hover: #0a3854;
+    --text: #eceff4;
+    --muted: #9bb4c7;
+    --accent: #00cece;
+    --gold: #d4af37;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: #124361;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --gold: #b45309;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 24px;
+    background: rgba(0,0,0,0.22); border-bottom: 1px solid var(--border);
+  }
+  body.light header { background: #ffffff; }
+  .brand { font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .brand span { color: var(--accent); }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 0.95rem;
+    font-weight: 600; transition: all 0.15s;
+  }
+  button:hover { background: var(--card-hover); border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #001d2e; border-color: var(--accent); }
+  button.gold { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  .mode-bar {
+    display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .mode-btn { flex: 1; min-width: 220px; padding: 12px 16px; text-align: left; }
+  .mode-btn.active { border: 2px solid var(--accent); background: rgba(0,206,206,0.12); }
+  .mode-btn .m-title { font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 7px 14px; border-radius: 20px; font-size: 0.9rem; }
+  .pill.active { background: var(--gold); color: #001d2e; border-color: var(--gold); }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .topic-title { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .topic-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--muted); }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+  .b-m1 { background: rgba(34,197,94,0.18); color: var(--green); }
+  .b-m2 { background: rgba(212,175,55,0.2); color: var(--gold); }
+  .b-m3 { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .hidden { display: none !important; }
+  .quiz-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { width: 100%; height: 8px; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+  .passage-box {
+    background: rgba(0,206,206,0.08); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 18px; max-height: 300px; overflow-y: auto;
+    line-height: 1.65; font-size: 1.05rem; white-space: pre-line;
+  }
+  .passage-box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .q-stem { font-size: 1.45rem; line-height: 1.5; font-weight: 600; margin-bottom: 20px; white-space: pre-line; }
+  body.tv-mode .q-stem { font-size: 1.9rem; }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 750px) { .options-grid { grid-template-columns: 1fr; } .q-stem { font-size: 1.2rem; } }
+  .opt-btn {
+    text-align: left; padding: 15px 18px; border-radius: 12px; font-size: 1.12rem;
+    display: flex; align-items: center; gap: 14px; border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03); line-height: 1.4;
+  }
+  body.tv-mode .opt-btn { font-size: 1.42rem; padding: 18px 22px; }
+  .opt-letter {
+    min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; background: var(--border); color: var(--text);
+  }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.18); }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .kbd-hint { font-size: 0.85rem; color: var(--muted); }
+  .result-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+  .score-big { font-size: 3.5rem; font-weight: 800; color: var(--gold); margin: 12px 0; }
+  .review-list { text-align: left; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .review-item { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MÔN CÔNG NGHỆ LỚP 4 <span>• ÔN TẬP CUỐI HK I (KNTT)</span></div>
+  <div class="header-actions">
+    <a href="index.html" style="text-decoration:none"><button type="button">🏠 Trang chủ</button></a>
+    <button id="btnTheme" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
+    <button onclick="toggleFullScreen()">⛶ Toàn màn hình (F)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeView">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeTV" onclick="setMode('tv')">
+        <div class="m-title">📺 Chế độ Chiếu Tivi (Giáo viên)</div>
+        <div class="m-desc">Chữ lớn, bấm Space hiện đáp án, bấm P mở/đóng bài đọc, mũi tên ← → chuyển câu.</div>
+      </button>
+      <button class="mode-btn" id="modeStudent" onclick="setMode('student')">
+        <div class="m-title">🎓 Chế độ Tự luyện (Học sinh)</div>
+        <div class="m-desc">100% câu tự luận đã chuyển thành trắc nghiệm A/B/C/D, chấm điểm & xem lại câu sai.</div>
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--muted)">Lọc mức độ:</span>
+      <button class="pill active" onclick="setLevelFilter('ALL', this)">Tất cả (85 câu • 6 bài học)</button>
+      <button class="pill" onclick="setLevelFilter('Mức 1', this)">Mức 1 – Nhận biết</button>
+      <button class="pill" onclick="setLevelFilter('Mức 2', this)">Mức 2 – Kết nối</button>
+      <button class="pill" onclick="setLevelFilter('Mức 3', this)">Mức 3 – Vận dụng</button>
+      <button class="pill gold" onclick="startRandomQuiz(15)">🎲 Đề ngẫu nhiên (15 câu)</button>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← Chọn chủ đề khác</button>
+      <div id="quizTitle" style="font-weight:700;color:var(--gold)"></div>
+      <div id="quizCounter" style="font-weight:700;color:var(--accent)"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="passageBox" class="passage-box hidden"></div>
+
+    <div class="q-card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-stem" id="qStem"></div>
+      <img id="qImg" style="display:none;max-width:100%;max-height:260px;margin:0 auto 20px;background:#fff;padding:10px;border-radius:10px" alt="Hình minh họa">
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevQ()">← Câu trước</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnPassage" class="hidden" onclick="togglePassage()">📖 Xem / Ẩn bài đọc (P)</button>
+        <button class="gold" id="btnReveal" onclick="revealAnswer()">👁️ Hiện đáp án (Space)</button>
+        <button class="primary" id="btnNext" onclick="nextQ()">Câu tiếp theo →</button>
+      </div>
+    </div>
+    <div class="kbd-hint" style="margin-top:12px;text-align:center">
+      Phím tắt chiếu Tivi: <b>← / →</b> chuyển câu • <b>Space</b> hiện đáp án • <b>P</b> mở bài đọc • <b>F</b> toàn màn hình
+    </div>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="result-box">
+      <h2>🎉 Hoàn thành bài ôn tập!</h2>
+      <div class="score-big" id="scoreBig">0 / 0</div>
+      <p id="scoreMsg" style="color:var(--muted);margin-bottom:20px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" onclick="restartCurrent()">🔄 Làm lại bộ này</button>
+        <button onclick="goHome()">🏠 Về trang chủ</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {};
+const QUESTIONS = [{"id": "CN_01", "source": "Bài 1 – Lợi ích của hoa, cây cảnh", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 1", "image": "", "stem": "Lợi ích chủ yếu của việc trồng hoa và cây cảnh trong nhà ở, trường học, đường phố là gì?", "options": ["Trang trí, làm đẹp không gian sống, mang lại cảm giác xanh mát, thư giãn.", "Chỉ dùng để làm củi đun hằng ngày.", "Làm cho ngôi nhà tối và ẩm thấp hơn.", "Ngăn không cho ánh sáng chiếu vào sân trường."], "answer": 0}, {"id": "CN_02", "source": "Bài 1 – Làm sạch không khí", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 1", "image": "", "stem": "Khi quang hợp dưới ánh sáng mặt trời, hoa và cây cảnh hấp thụ khí nào và thải ra khí nào?", "options": ["Hấp thụ khí ô-xi, thải ra khí các-bô-níc.", "Hấp thụ khí các-bô-níc, thải ra khí ô-xi.", "Hấp thụ khí ni-tơ, thải ra khí độc.", "Chỉ thải ra khí các-bô-níc suốt cả ngày."], "answer": 1}, {"id": "CN_03", "source": "Bài 1 – Làm sạch không khí", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 1", "image": "", "stem": "Khí ô-xi do cây xanh tạo ra cần thiết cho hoạt động nào của con người và động vật?", "options": ["Hoạt động hô hấp.", "Hoạt động tiêu hoá thức ăn.", "Hoạt động tuần hoàn máu.", "Hoạt động bài tiết."], "answer": 0}, {"id": "CN_04", "source": "Bài 1 – Lợi ích đối với môi trường", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 1", "image": "", "stem": "Vì sao đặt một số chậu cây cảnh phù hợp trong phòng làm việc hoặc lớp học lại giúp không khí trong lành hơn?", "options": ["Vì cây xanh giúp cung cấp khí ô-xi, cản bụi và giảm bớt tiếng ồn.", "Vì cây xanh làm tăng nhiệt độ trong phòng.", "Vì cây xanh tự tạo ra gió mạnh.", "Vì cây xanh hút hết hơi nước trong phòng."], "answer": 0}, {"id": "CN_05", "source": "Bài 1 – Thể hiện tình cảm", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 1", "image": "", "stem": "Vào ngày Nhà giáo Việt Nam (20/11) hoặc ngày Quốc tế Phụ nữ (8/3), mọi người thường tặng hoa tươi cho thầy cô, bà, mẹ để làm gì?", "options": ["Thể hiện tình cảm yêu thương, lòng biết ơn và sự trân trọng.", "Dùng hoa để nấu canh ăn hằng ngày.", "Thể hiện sự không hài lòng với người nhận.", "Chỉ để trang trí ngoài cổng trường."], "answer": 0}, {"id": "CN_06", "source": "Bài 1 – Lợi ích khác", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 1", "image": "", "stem": "Nhóm nào dưới đây gồm các loài hoa thường được dùng để làm nước hoa, tinh dầu?", "options": ["Hoa hồng, hoa oải hương, hoa nhài.", "Hoa bí, hoa thiên lí, hoa chuối.", "Hoa đào, hoa mai, hoa trạng nguyên.", "Hoa sen, hoa súng, hoa mười giờ."], "answer": 0}, {"id": "CN_07", "source": "Bài 1 – Lợi ích khác", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 1", "image": "", "stem": "Nhóm nào dưới đây gồm các loài hoa thường được dùng để ướp trà hoặc làm thuốc chữa bệnh?", "options": ["Hoa cúc, hoa sen, hoa nhài, hoa hoè.", "Hoa xương rồng, hoa trạng nguyên, hoa giấy.", "Hoa phượng vĩ, hoa bằng lăng, hoa ban.", "Hoa mười giờ, hoa dừa cạn, hoa ngũ sắc."], "answer": 0}, {"id": "CN_08", "source": "Bài 1 – Lợi ích khác", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 2", "image": "", "stem": "Hạt sen, ngó sen, hoa thiên lí, hoa bí thường được con người sử dụng để làm gì?", "options": ["Chế biến các món ăn bổ dưỡng.", "Làm đồ chơi lắp ghép kĩ thuật.", "Làm chậu trồng cây cảnh.", "Làm phân bón hoá học."], "answer": 0}, {"id": "CN_09", "source": "Bài 1 – Phân loại lợi ích", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 2", "image": "", "stem": "Cách ghép nào sau đây ĐÚNG về lợi ích của hoa, cây cảnh?\n(1) Trồng cây xanh quanh sân trường — (2) Tặng bó hoa tươi ngày lễ — (3) Chưng cất tinh dầu hoa hồng\na) Thể hiện tình cảm | b) Làm nguyên liệu sản xuất nước hoa | c) Tạo bóng mát, làm sạch không khí", "options": ["(1)-a, (2)-b, (3)-c", "(1)-c, (2)-a, (3)-b", "(1)-b, (2)-c, (3)-a", "(1)-c, (2)-b, (3)-a"], "answer": 1}, {"id": "CN_10", "source": "Bài 1 – Đúng/Sai", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 2", "image": "", "stem": "Phát biểu nào sau đây SAI khi nói về lợi ích của hoa và cây cảnh?", "options": ["Hoa và cây cảnh giúp làm đẹp nhà ở, trường học, công viên.", "Ngắm hoa và cây cảnh giúp tinh thần con người thư giãn, vui vẻ hơn.", "Tất cả các loài hoa và cây cảnh đều có thể dùng làm thức ăn hằng ngày.", "Hoa và cây cảnh góp phần bảo vệ môi trường xanh – sạch – đẹp."], "answer": 2}, {"id": "CN_11", "source": "Bài 1 – Vận dụng", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 2", "image": "", "stem": "Để trang trí góc học tập trong nhà giúp tinh thần thoải mái và không khí dễ chịu, em nên chọn chậu cây nào?", "options": ["Chậu cây cảnh nhỏ gọn, lá xanh tươi như sen đá, lưỡi hổ mini.", "Chậu cây thân gỗ cao lớn như cây phượng vĩ, cây bàng.", "Chậu hoa sen cần ngập bùn và nhiều nước.", "Chậu cây xương rồng gai nhọn đặt ngay sát mép ghế ngồi."], "answer": 0}, {"id": "CN_12", "source": "Bài 1 – Vận dụng", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 3", "image": "", "stem": "Khi đi tham quan công viên hoặc vườn hoa của trường, hành động nào sau đây là ĐÚNG để bảo vệ hoa, cây cảnh?", "options": ["Ngắt hoa, bẻ cành mang về nhà làm kỉ niệm.", "Giẫm lên thảm cỏ và bồn hoa để chụp ảnh.", "Ngắm hoa, giữ gìn vệ sinh chung và nhắc nhở bạn không ngắt hoa, bẻ cành.", "Vứt vỏ bánh kẹo vào gốc cây cảnh."], "answer": 2}, {"id": "CN_13", "source": "Bài 1 – Vận dụng", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 3", "image": "", "stem": "Vì sao ban đêm không nên đặt quá nhiều chậu cây cảnh lớn trong phòng ngủ đóng kín cửa?", "options": ["Vì ban đêm cây ngừng quang hợp và vẫn hô hấp (hấp thụ khí ô-xi, thải ra khí các-bô-níc), dễ gây thiếu không khí trong phòng kín.", "Vì ban đêm cây cảnh toả ra ánh sáng chói làm khó ngủ.", "Vì ban đêm cây cảnh chuyển thành thể rắn.", "Vì ban đêm cây cảnh hút hết nước uống trong phòng."], "answer": 0}, {"id": "CN_14", "source": "Bài 1 – Tổng hợp", "topic": "1. Lợi ích của hoa, cây cảnh đối với đời sống", "level": "Mức 1", "image": "", "stem": "Hoa và cây cảnh mang lại những lợi ích nào cho đời sống con người?", "options": ["Trang trí làm đẹp cảnh quan.", "Làm sạch không khí, cung cấp ô-xi.", "Thể hiện tình cảm, làm thực phẩm, dược liệu.", "Tất cả các lợi ích trên đều đúng."], "answer": 3}, {"id": "CN_15", "source": "Bài 2 – Hoa hồng", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 1", "image": "", "stem": "Đặc điểm nào sau đây ĐÚNG khi nói về cây hoa hồng?", "options": ["Thân cây có gai; lá màu xanh, mép lá có răng cưa; hoa có nhiều màu sắc, cánh xếp nhiều tầng.", "Cây sống dưới nước, lá to tròn nổi trên mặt ao.", "Thân mọng nước, lá biến thành gai nhọn, không có cành.", "Chỉ nở hoa duy nhất vào mùa đông giá rét."], "answer": 0}, {"id": "CN_16", "source": "Bài 2 – Hoa đào", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 1", "image": "", "stem": "Loài hoa nào có màu đỏ thắm (đào bích) hoặc hồng nhạt (đào phai), nở vào mùa xuân và được trưng bày phổ biến ở miền Bắc dịp Tết Nguyên đán?", "options": ["Hoa đào.", "Hoa mai.", "Hoa sen.", "Hoa phượng vĩ."], "answer": 0}, {"id": "CN_17", "source": "Bài 2 – Hoa mai", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 1", "image": "", "stem": "Loài hoa nào nở rộ màu vàng tươi vào mùa xuân, tượng trưng cho sự may mắn, hạnh phúc và được trưng bày phổ biến ở miền Nam dịp Tết Nguyên đán?", "options": ["Hoa đào.", "Hoa mai.", "Hoa sen.", "Hoa cúc hoạ mi."], "answer": 1}, {"id": "CN_18", "source": "Bài 2 – Hoa sen", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 1", "image": "", "stem": "Đặc điểm nào sau đây ĐÚNG về cây hoa sen?", "options": ["Sống dưới nước (đầm, ao), nở hoa vào mùa hè, cánh hoa màu hồng hoặc trắng, nhị màu vàng.", "Sống ở sa mạc khô hạn, lá biến thành gai.", "Thân gỗ cao lớn, nở hoa vào dịp Tết Nguyên đán.", "Cây leo giàn, hoa màu tím nở vào mùa đông."], "answer": 0}, {"id": "CN_19", "source": "Bài 2 – Cây xương rồng", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 1", "image": "", "stem": "Loài cây cảnh nào có thân mọng nước, lá biến thành gai để hạn chế thoát hơi nước và chịu hạn rất tốt?", "options": ["Cây xương rồng.", "Cây hoa sen.", "Cây thiết mộc lan.", "Cây sanh."], "answer": 0}, {"id": "CN_20", "source": "Bài 2 – Cây thiết mộc lan", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 1", "image": "", "stem": "Cây cảnh nào thuộc loại thân gỗ dạng cột, lá dài bóng mượt mọc thành hình nơ, có dải sọc màu vàng nhạt ở giữa phiến lá?", "options": ["Cây thiết mộc lan.", "Cây xương rồng.", "Cây hoa hồng.", "Cây hoa sen."], "answer": 0}, {"id": "CN_21", "source": "Bài 2 – Cây sống đời", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 2", "image": "", "stem": "Đặc điểm nổi bật của cây sống đời (cây lá bỏng) là gì?", "options": ["Cây bụi thấp, lá dày mọng nước mọc đối xứng, có thể mọc cây con từ mép lá và chịu bóng râm tốt.", "Thân gỗ cao 15–20 m, rễ phụ buông dài.", "Sống hoàn toàn dưới nước, lá nổi trên mặt hồ.", "Thân có nhiều gai nhọn, không có lá xanh."], "answer": 0}, {"id": "CN_22", "source": "Bài 2 – Cây sanh", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 2", "image": "", "stem": "Loài cây cảnh nào thuộc dòng thân gỗ sống lâu năm, tán lá rậm rạp xanh tốt, có nhiều rễ phụ và thường được uốn tạo dáng bonsai?", "options": ["Cây sanh.", "Cây hoa mười giờ.", "Cây hoa sen.", "Cây sống đời."], "answer": 0}, {"id": "CN_23", "source": "Bài 2 – Cây trạng nguyên & Cọ cảnh", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 2", "image": "", "stem": "Cây cảnh nào nổi bật với những lá bắc ở ngọn có màu đỏ rực rỡ (phía dưới lá màu xanh) và thường dùng trang trí dịp lễ Tết?", "options": ["Cây trạng nguyên.", "Cây cọ cảnh.", "Cây trúc mây.", "Cây xương rồng."], "answer": 0}, {"id": "CN_24", "source": "Bài 2 – Phân biệt đào bích & đào phai", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 2", "image": "", "stem": "Điểm khác nhau dễ nhận biết nhất giữa hoa đào bích và hoa đào phai là gì?", "options": ["Đào bích có hoa kép màu đỏ thắm; đào phai có hoa màu hồng nhạt phơn phớt.", "Đào bích nở vào mùa hè; đào phai nở vào mùa thu.", "Đào bích có màu vàng tươi; đào phai có màu trắng tinh.", "Đào bích sống dưới nước; đào phai sống trên cạn."], "answer": 0}, {"id": "CN_25", "source": "Bài 2 – Nối cột đặc điểm", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 2", "image": "", "stem": "Ghép tên loài hoa, cây cảnh ở cột A với đặc điểm phù hợp ở cột B:\n(1) Hoa sen — (2) Cây xương rồng — (3) Hoa mai\na) Nở vào mùa xuân, hoa màu vàng | b) Sống dưới nước, nở vào mùa hè | c) Thân mọng nước, lá dạng gai", "options": ["(1)-b, (2)-c, (3)-a", "(1)-a, (2)-b, (3)-c", "(1)-c, (2)-a, (3)-b", "(1)-b, (2)-a, (3)-c"], "answer": 0}, {"id": "CN_26", "source": "Bài 2 – Nhận biết qua mô tả", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 2", "image": "", "stem": "Câu ca dao “Trong đầm gì đẹp bằng sen / Lá xanh bông trắng lại chen nhị vàng” mô tả những bộ phận nào của cây hoa sen?", "options": ["Lá sen, cánh hoa (bông sen) và nhị sen.", "Rễ sen, thân sen và quả sen.", "Gai sen, cành sen và vỏ sen.", "Hạt sen, củ sen và ngó sen."], "answer": 0}, {"id": "CN_27", "source": "Bài 2 – Phân loại hoa và cây cảnh", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 1", "image": "", "stem": "Nhóm nào dưới đây chỉ gồm các loại CÂY CẢNH phổ biến?", "options": ["Cây xương rồng, cây thiết mộc lan, cây sống đời, cây sanh, cây cọ cảnh.", "Hoa hồng, hoa đào, hoa mai, hoa sen.", "Cây lúa, cây ngô, cây khoai lang, cây sắn.", "Cây rau muống, cây cải bắp, cây su hào."], "answer": 0}, {"id": "CN_28", "source": "Bài 2 – Đúng/Sai", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 2", "image": "", "stem": "Phát biểu nào sau đây SAI khi nói về hoa hồng, hoa đào, hoa mai?", "options": ["Hoa hồng có nhiều màu sắc, nở quanh năm và trên thân có gai.", "Hoa đào thường nở vào mùa xuân, phổ biến ở miền Bắc.", "Hoa mai thường nở vào mùa xuân, phổ biến ở miền Nam.", "Hoa đào và hoa mai đều có thân nhiều gai nhọn như hoa hồng."], "answer": 3}, {"id": "CN_29", "source": "Bài 2 – Vận dụng", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 3", "image": "", "stem": "Bạn Lan sống ở nơi có ban công nhiều nắng, ít có thời gian tưới nước hằng ngày. Bạn nên chọn trồng loài cây nào sau đây?", "options": ["Cây xương rồng hoặc cây sống đời.", "Cây hoa sen.", "Cây hoa súng.", "Các loài cây thuỷ sinh cần ngập nước liên tục."], "answer": 0}, {"id": "CN_30", "source": "Bài 2 – Vận dụng", "topic": "2. Một số loại hoa, cây cảnh phổ biến", "level": "Mức 3", "image": "", "stem": "Khi quan sát và chăm sóc cây hoa hồng trong vườn trường, em cần lưu ý điều gì để đảm bảo an toàn?", "options": ["Cẩn thận với các gai nhọn trên thân và cành hoa hồng, nên đeo găng tay làm vườn.", "Dùng tay không nắm chặt vào thân cây hoa hồng.", "Tưới thật nhiều nước ngập úng chậu hoa hồng mỗi giờ.", "Bẻ hết lá xanh của cây để hoa nở nhanh hơn."], "answer": 0}, {"id": "CN_31", "source": "Bài 3 – Chậu trồng cây", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Chậu trồng hoa, cây cảnh thường được làm từ những vật liệu phổ biến nào?", "options": ["Nhựa, gốm, sứ, xi măng.", "Giấy báo, vải bông, thuỷ tinh mỏng.", "Sắt gỉ, giấy bìa các-tông.", "Xốp mỏng và lá cây khô."], "answer": 0}, {"id": "CN_32", "source": "Bài 3 – Đặc điểm các loại chậu", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Ưu điểm nổi bật của chậu trồng cây bằng nhựa so với chậu bằng gốm, sứ là gì?", "options": ["Nhẹ, bền, khó vỡ, nhiều màu sắc và dễ di chuyển.", "Rất nặng, dễ vỡ khi va chạm.", "Không thể tạo lỗ thoát nước ở đáy chậu.", "Chỉ có duy nhất một màu đen."], "answer": 0}, {"id": "CN_33", "source": "Bài 3 – Lỗ thoát nước đáy chậu", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Vì sao ở đáy các chậu trồng hoa, cây cảnh thường có lỗ thoát nước?", "options": ["Để thoát nước thừa khi tưới hoặc khi trời mưa, giúp rễ cây không bị ngập úng.", "Để cho côn trùng chui vào làm tổ dưới đáy chậu.", "Để toàn bộ đất trồng chảy hết ra ngoài.", "Để trang trí cho đáy chậu đẹp hơn."], "answer": 0}, {"id": "CN_34", "source": "Bài 3 – Chọn chậu theo vị trí", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Cách chọn loại chậu phù hợp với vị trí đặt cây nào sau đây ĐÚNG?\n(1) Đặt trên bàn học — (2) Treo trên giàn cao — (3) Gắn ở lan can ban công\na) Chậu có móc/dây treo | b) Chậu có rãnh/lỗ khoét ở giữa | c) Chậu nhỏ gọn, đáy phẳng", "options": ["(1)-c, (2)-a, (3)-b", "(1)-a, (2)-b, (3)-c", "(1)-b, (2)-c, (3)-a", "(1)-c, (2)-b, (3)-a"], "answer": 0}, {"id": "CN_35", "source": "Bài 3 – Giá thể trồng cây", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Nhóm nào dưới đây gồm các loại GIÁ THỂ phổ biến dùng để trồng hoa, cây cảnh trong chậu?", "options": ["Đất sạch dinh dưỡng, xơ dừa, trấu hun, mùn cưa, than bùn.", "Sỏi lớn, mảnh sành, đinh sắt, túi ni-lông.", "Cát xây dựng trộn xi măng và vôi.", "Giấy vụn, vỏ lon nước ngọt và nhựa tái chế."], "answer": 0}, {"id": "CN_36", "source": "Bài 3 – Vai trò của giá thể", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Giá thể trồng hoa, cây cảnh trong chậu có vai trò gì?", "options": ["Giữ nước, giữ độ ẩm, thoáng khí, cung cấp chất dinh dưỡng và giúp rễ cây bám vững.", "Ngăn không cho nước thấm xuống rễ cây.", "Làm cho chậu cây thật nặng để không ai di chuyển được.", "Thay thế hoàn toàn ánh sáng mặt trời cho cây."], "answer": 0}, {"id": "CN_37", "source": "Bài 3 – Dụng cụ trồng cây", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Nhóm nào dưới đây chỉ gồm các DỤNG CỤ trồng và chăm sóc hoa, cây cảnh trong chậu?", "options": ["Găng tay làm vườn, xẻng nhỏ, bình tưới cây, kéo cắt tỉa.", "Thước kẻ, ê-ke, com-pa, bút chì.", "Búa đinh, cưa gỗ, kìm điện, tua-vít.", "Nồi nấu, chảo rán, bát đũa, thìa."], "answer": 0}, {"id": "CN_38", "source": "Bài 3 – Công dụng dụng cụ", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Dụng cụ nào dùng để xúc đất, trộn giá thể và đào hố nhỏ khi trồng hoa, cây cảnh trong chậu?", "options": ["Xẻng nhỏ.", "Bình tưới cây.", "Kéo cắt tỉa.", "Găng tay làm vườn."], "answer": 0}, {"id": "CN_39", "source": "Bài 3 – Công dụng dụng cụ", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Việc đeo găng tay làm vườn khi trồng và chăm sóc hoa, cây cảnh có tác dụng gì?", "options": ["Bảo vệ đôi tay khỏi đất bẩn, vi khuẩn và gai nhọn.", "Giúp tưới nước cho cây nhanh hơn.", "Giúp cắt tỉa cành cây sắc bén hơn.", "Giúp đo độ sâu của chậu trồng cây."], "answer": 0}, {"id": "CN_40", "source": "Bài 3 – Công dụng dụng cụ", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Để tưới nước nhẹ nhàng cho hạt mới gieo hoặc cây con trong chậu mà không làm xói mòn giá thể, ta nên dùng dụng cụ nào?", "options": ["Bình tưới phun sương hoặc bình tưới có vòi hoa sen nhỏ.", "Xô nước lớn dội mạnh trực tiếp vào gốc.", "Xẻng nhỏ xúc nước hắt vào chậu.", "Kéo cắt tỉa cành."], "answer": 0}, {"id": "CN_41", "source": "Bài 3 – Công dụng dụng cụ", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Ghép tên dụng cụ với mục đích sử dụng phù hợp:\n(1) Bình tưới cây — (2) Kéo cắt tỉa — (3) Xẻng nhỏ\na) Cắt tỉa lá già, lá úa, cành khô | b) Xúc, trộn giá thể và lấp đất vào gốc cây | c) Cung cấp nước cho hoa, cây cảnh", "options": ["(1)-c, (2)-a, (3)-b", "(1)-a, (2)-b, (3)-c", "(1)-b, (2)-c, (3)-a", "(1)-c, (2)-b, (3)-a"], "answer": 0}, {"id": "CN_42", "source": "Bài 3 – Phân biệt vật liệu & dụng cụ", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Trong các thứ sau: (1) Giá thể, (2) Xẻng nhỏ, (3) Hạt giống, (4) Bình tưới cây. Những thứ nào là VẬT LIỆU trồng cây?", "options": ["(1) và (3)", "(2) và (4)", "(1) và (2)", "(3) và (4)"], "answer": 0}, {"id": "CN_43", "source": "Bài 3 – Vận dụng bảo vệ môi trường", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Để vừa có chậu trồng cây nhỏ xinh đặt ở góc học tập vừa góp phần bảo vệ môi trường, em có thể làm gì?", "options": ["Tận dụng chai nhựa, hộp sữa đã qua sử dụng, rửa sạch, đục lỗ thoát nước ở đáy và trang trí thành chậu trồng cây.", "Mua thật nhiều chậu sứ đắt tiền rồi bỏ không dùng.", "Đập vỡ chậu sành sứ cũ vứt ra đường.", "Dùng túi ni-lông không đục lỗ đáy để trồng cây."], "answer": 0}, {"id": "CN_44", "source": "Bài 3 – An toàn sử dụng dụng cụ", "topic": "3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Sau khi sử dụng xong xẻng nhỏ, kéo cắt tỉa và găng tay làm vườn, em cần làm gì?", "options": ["Làm sạch đất bám trên dụng cụ, cất gọn gàng đúng nơi quy định và rửa tay sạch sẽ bằng xà phòng.", "Vứt dụng cụ bừa bãi ngoài sân vườn.", "Để nguyên dụng cụ dính đầy bùn đất vào cặp sách.", "Không cần rửa tay sau khi làm vườn."], "answer": 0}, {"id": "CN_45", "source": "Bài 4 – Thứ tự các bước gieo hạt", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Quy trình gieo hạt hoa, cây cảnh trong chậu gồm mấy bước chính?", "options": ["2 bước.", "3 bước.", "4 bước.", "6 bước."], "answer": 2}, {"id": "CN_46", "source": "Bài 4 – Bước 1 gieo hạt", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Bước đầu tiên khi thực hiện gieo hạt hoa, cây cảnh trong chậu là gì?", "options": ["Chuẩn bị vật liệu, vật dụng và dụng cụ gieo hạt.", "Tưới thật nhiều nước vào chậu rỗng.", "Bón phân đạm lên mặt chậu.", "Cắt tỉa lá già cho cây."], "answer": 0}, {"id": "CN_47", "source": "Bài 4 – Bước 2 gieo hạt", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Ở Bước 2 của quy trình gieo hạt trong chậu, ta cho giá thể vào chậu cho đến khi bề mặt giá thể cách miệng chậu khoảng bao nhiêu?", "options": ["Từ 2 cm đến 5 cm.", "Đầy tràn lên cao hơn miệng chậu 5 cm.", "Chỉ cho một lớp mỏng 0,5 cm ở đáy chậu.", "Cách miệng chậu 20 cm."], "answer": 0}, {"id": "CN_48", "source": "Bài 4 – Bước 3 gieo hạt", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Sau khi gieo hạt giống đã được xử lí vào chậu ở Bước 3, ta cần làm gì tiếp theo?", "options": ["Lấp một lớp giá thể mỏng kín hạt giống.", "Để hạt giống phơi trần trên mặt đất dưới nắng gắt.", "Dùng tay ấn thật chặt hạt xuống tận đáy chậu.", "Đổ đầy sỏi đá đè lên trên hạt giống."], "answer": 0}, {"id": "CN_49", "source": "Bài 4 – Bước 4 gieo hạt", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Ở Bước 4 sau khi lấp giá thể kín hạt, ta tưới nước như thế nào?", "options": ["Tưới nhẹ nước dạng phun sương lên bề mặt giá thể.", "Dùng xô dội mạnh nước vào giữa chậu.", "Ngâm cả chậu cây vào thùng nước đầy trong 3 ngày.", "Không cần tưới nước cho đến khi cây ra hoa."], "answer": 0}, {"id": "CN_50", "source": "Bài 4 – Sắp xếp thứ tự các bước", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Sắp xếp đúng thứ tự 4 bước gieo hạt hoa, cây cảnh trong chậu:\n(a) Cho giá thể vào chậu cách miệng chậu 2 – 5 cm.\n(b) Tưới nhẹ nước dạng phun sương lên bề mặt giá thể.\n(c) Gieo hạt giống đã xử lí vào chậu và lấp giá thể kín hạt.\n(d) Chuẩn bị vật liệu, vật dụng và dụng cụ gieo hạt.", "options": ["(d) → (a) → (c) → (b)", "(a) → (d) → (c) → (b)", "(d) → (c) → (a) → (b)", "(b) → (a) → (c) → (d)"], "answer": 0}, {"id": "CN_51", "source": "Bài 4 – Kĩ thuật gieo hạt", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Vì sao sau khi gieo hạt vào chậu cần lấp một lớp giá thể mỏng kín hạt?", "options": ["Để giữ ẩm cho hạt dễ nảy mầm và tránh chim, côn trùng ăn mất hạt.", "Để ngăn không cho hạt tiếp xúc với không khí và nước.", "Để hạt không thể mọc mầm lên khỏi mặt đất.", "Để làm chậu cây nặng hơn."], "answer": 0}, {"id": "CN_52", "source": "Bài 4 – Kĩ thuật tưới nước sau gieo", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Vì sao khi tưới nước cho hạt mới gieo phải dùng bình phun sương tưới nhẹ nhàng?", "options": ["Để không làm trôi hạt giống hoặc làm xói lở lớp giá thể phủ trên hạt.", "Vì bình phun sương chứa nhiều phân bón hơn.", "Để làm cho giá thể khô nhanh hơn.", "Vì hạt giống không cần nước để nảy mầm."], "answer": 0}, {"id": "CN_53", "source": "Bài 4 – Thời điểm tưới nước", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Sau khi gieo hạt hoa, cây cảnh trong chậu, nên tưới phun sương giữ ẩm mấy lần mỗi ngày và vào lúc nào?", "options": ["1 đến 2 lần mỗi ngày vào sáng sớm và chiều mát.", "5 lần mỗi ngày vào giữa trưa nắng gắt.", "Chỉ tưới 1 lần duy nhất trong cả tháng.", "Tưới liên tục suốt đêm."], "answer": 0}, {"id": "CN_54", "source": "Bài 4 – Yêu cầu hạt giống", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Để hạt gieo có tỉ lệ nảy mầm cao và cây con khoẻ mạnh, ta nên chọn hạt giống như thế nào?", "options": ["Hạt giống chắc mẩy, không bị sâu bệnh, nấm mốc và còn hạn sử dụng.", "Hạt giống bị lép, mốc hoặc sâu mọt đục khoét.", "Hạt giống đã để quá hạn sử dụng nhiều năm.", "Bất kì hạt nào nhặt được ở dưới đất ẩm."], "answer": 0}, {"id": "CN_55", "source": "Bài 4 – Xử lí tình huống", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Bạn Minh gieo hạt hoa hướng dương trong chậu nhưng lấp lớp đất quá dày (khoảng 10 cm) và nén rất chặt. Điều gì có thể xảy ra?", "options": ["Hạt khó nảy mầm hoặc mầm yếu không thể chui lên khỏi mặt đất.", "Hạt sẽ nảy mầm và ra hoa ngay ngày hôm sau.", "Cây con mọc lên rất to và khoẻ hơn bình thường.", "Đất càng nén chặt thì hạt càng dễ thở."], "answer": 0}, {"id": "CN_56", "source": "Bài 4 – Chăm sóc sau gieo", "topic": "4. Gieo hạt hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Sau khi gieo hạt trong chậu, nên đặt chậu ở vị trí nào là phù hợp nhất?", "options": ["Nơi thoáng mát, có ánh sáng nhẹ, tránh mưa to xối trực tiếp và nắng gắt.", "Trong tủ kín tối tăm, không có không khí lưu thông.", "Ngoài sân giữa trời mưa bão lớn.", "Ngay sát bếp lửa đang đun nấu."], "answer": 0}, {"id": "CN_57", "source": "Bài 5 – Quy trình trồng cây", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Quy trình trồng hoa, cây cảnh trong chậu theo SGK Công nghệ 4 gồm mấy bước?", "options": ["3 bước.", "4 bước.", "5 bước.", "7 bước."], "answer": 2}, {"id": "CN_58", "source": "Bài 5 – Bước 2 lót đáy chậu", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Ở Bước 2 khi trồng hoa, cây cảnh trong chậu, ta đặt vật gì lên trên lỗ thoát nước ở đáy chậu?", "options": ["Một tấm lưới nhỏ hoặc một viên sỏi có kích thước lớn hơn lỗ thoát nước.", "Một tấm túi ni-lông bịt kín hoàn toàn đáy chậu.", "Một miếng đất sét nhào ướt miết chặt lỗ thoát nước.", "Đổ đầy nước vào đáy chậu trước khi cho đất."], "answer": 0}, {"id": "CN_59", "source": "Bài 5 – Tác dụng lót sỏi/lưới", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Vì sao phải đặt tấm lưới nhỏ hoặc viên sỏi lên lỗ thoát nước ở đáy chậu trước khi cho giá thể vào?", "options": ["Để giữ giá thể không bị trôi ra ngoài qua lỗ đáy mà vẫn giúp thoát nước thừa dễ dàng.", "Để ngăn không cho nước thoát ra khỏi chậu.", "Để làm rễ cây không thể mọc dài ra.", "Để trang trí mặt trên của chậu cây."], "answer": 0}, {"id": "CN_60", "source": "Bài 5 – Bước 4 đặt cây", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Khi đặt cây giống vào chậu ở Bước 4, ta đặt cây ở vị trí và tư thế nào?", "options": ["Đặt cây đứng thẳng ở giữa chậu.", "Đặt cây nằm ngang sát thành chậu.", "Đặt cây nghiêng hẳn về một bên mép chậu.", "Chôn ngập cả lá ngọn của cây xuống dưới giá thể."], "answer": 0}, {"id": "CN_61", "source": "Bài 5 – Bước 4 lấp giá thể", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Sau khi đặt cây đứng thẳng ở giữa chậu và cho thêm giá thể lấp kín gốc, rễ, ta cần làm gì?", "options": ["Dùng tay ấn nhẹ quanh gốc cây cho chắc chắn.", "Dùng chân giẫm thật mạnh lên gốc cây.", "Rút cây lên rồi cắm lại nhiều lần.", "Để hở toàn bộ phần rễ cây lên trên mặt đất."], "answer": 0}, {"id": "CN_62", "source": "Bài 5 – Bước 5 tưới nước", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Bước cuối cùng (Bước 5) sau khi trồng hoa, cây cảnh trong chậu là gì?", "options": ["Tưới nhẹ nước quanh gốc cây.", "Đem chậu cây phơi ngay dưới nắng trưa gay gắt.", "Bón thật nhiều phân hoá học sát vào thân cây.", "Cắt bỏ toàn bộ lá xanh của cây."], "answer": 0}, {"id": "CN_63", "source": "Bài 5 – Sắp xếp thứ tự các bước", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Sắp xếp đúng thứ tự 5 bước trồng hoa, cây cảnh trong chậu:\n(1) Cho một lượng giá thể vừa đủ vào chậu.\n(2) Chuẩn bị vật liệu, vật dụng và dụng cụ.\n(3) Tưới nhẹ nước quanh gốc cây.\n(4) Đặt lưới nhỏ hoặc viên sỏi lên lỗ thoát nước ở đáy chậu.\n(5) Đặt cây đứng thẳng giữa chậu, thêm giá thể lấp kín gốc rễ và ấn nhẹ.", "options": ["(2) → (4) → (1) → (5) → (3)", "(2) → (1) → (4) → (5) → (3)", "(4) → (2) → (1) → (3) → (5)", "(1) → (2) → (4) → (5) → (3)"], "answer": 0}, {"id": "CN_64", "source": "Bài 5 – Chọn cây giống", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Tiêu chuẩn chọn cây giống để trồng hoa, cây cảnh trong chậu là gì?", "options": ["Cây khoẻ mạnh, thân thẳng, lá xanh tươi, không bị dập nát hay sâu bệnh.", "Cây bị héo rũ, gãy ngọn và vàng lá.", "Cây có nhiều sâu đục thân và nấm mốc.", "Cây quá cao lớn so với kích thước chậu."], "answer": 0}, {"id": "CN_65", "source": "Bài 5 – Khoảng cách giá thể", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Sau khi trồng cây xong, bề mặt giá thể trong chậu nên thấp hơn miệng chậu khoảng 2 – 5 cm để làm gì?", "options": ["Để khi tưới nước, nước không bị tràn ra ngoài và giữ được độ ẩm cho giá thể.", "Để tiết kiệm giá thể vì cây không cần đất.", "Để che khuất toàn bộ thân cây.", "Để dễ đổ thêm sỏi đầy lên miệng chậu."], "answer": 0}, {"id": "CN_66", "source": "Bài 5 – So sánh gieo hạt & trồng cây", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Điểm giống nhau giữa quy trình gieo hạt và quy trình trồng cây con trong chậu là gì?", "options": ["Đều bắt đầu bằng bước chuẩn bị vật liệu, dụng cụ và kết thúc bằng bước tưới nhẹ nước giữ ẩm.", "Cả hai quy trình đều không cần dùng giá thể.", "Cả hai quy trình đều lấp kín giá thể lên tận ngọn.", "Cả hai quy trình đều chỉ gồm 2 bước."], "answer": 0}, {"id": "CN_67", "source": "Bài 5 – Yêu cầu sản phẩm", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Yêu cầu đối với sản phẩm chậu hoa, cây cảnh sau khi trồng hoàn chỉnh là:", "options": ["Cây đứng thẳng ở giữa chậu, gốc chắc chắn, giá thể vừa đủ ẩm, khu vực làm việc sạch sẽ.", "Cây nghiêng đổ sát thành chậu, rễ lộ lên mặt đất.", "Nước ngập lênh láng tràn qua miệng chậu.", "Đất vương vãi đầy bàn học và sàn lớp."], "answer": 0}, {"id": "CN_68", "source": "Bài 5 – Xử lí tình huống", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Khi nhấc cây con ra khỏi bầu ươm để trồng vào chậu, em cần thao tác như thế nào để cây nhanh bén rễ?", "options": ["Nhẹ nhàng giữ nguyên bầu đất quanh rễ, tránh làm đứt rễ hoặc vỡ bầu đất.", "Giũ sạch hết đất bám ở rễ và cắt bỏ toàn bộ rễ con.", "Kéo mạnh ngọn cây lên khỏi bầu ươm.", "Phơi bầu rễ dưới ánh nắng mặt trời 2 tiếng rồi mới trồng."], "answer": 0}, {"id": "CN_69", "source": "Bài 5 – Xử lí tình huống", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Bạn Nam trồng cây hoa mười giờ vào chậu nhưng quên không đặt sỏi hay lưới che lỗ đáy chậu. Điều gì dễ xảy ra khi Nam tưới nước?", "options": ["Giá thể bị trôi theo nước qua lỗ đáy chậu làm bẩn nền nhà và hụt đất quanh gốc cây.", "Cây sẽ lớn nhanh gấp đôi bình thường.", "Chậu cây sẽ tự động chuyển màu.", "Nước không thể thoát ra khỏi chậu."], "answer": 0}, {"id": "CN_70", "source": "Bài 5 – Chăm sóc ngay sau trồng", "topic": "5. Trồng hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Ngay sau khi trồng cây con vào chậu xong, ta nên đặt chậu cây ở đâu trong vài ngày đầu?", "options": ["Đặt ở nơi râm mát, tránh ánh nắng gắt để cây hồi phục và bén rễ.", "Đặt dưới ánh nắng gay gắt suốt cả trưa hè.", "Đặt trong phòng tối hoàn toàn không có ánh sáng.", "Đặt ở nơi có gió bão thổi mạnh."], "answer": 0}, {"id": "CN_71", "source": "Bài 6 – Các công việc chăm sóc", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Những công việc chủ yếu để chăm sóc hoa, cây cảnh trong chậu gồm:", "options": ["Cung cấp đủ ánh sáng, tưới nước, bón phân, cắt tỉa, vệ sinh và bắt sâu.", "Chỉ cần đặt chậu cây vào góc tối và không cần tưới nước.", "Thường xuyên ngắt hết lá xanh và bẻ cành non.", "Chỉ bón thật nhiều phân hoá học mỗi ngày."], "answer": 0}, {"id": "CN_72", "source": "Bài 6 – Cung cấp ánh sáng", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Nếu chậu hoa, cây cảnh bị đặt ở nơi thiếu ánh sáng trong thời gian dài, cây sẽ có biểu hiện gì?", "options": ["Cây yếu, thân vươn dài, dễ đổ, lá nhạt màu hoặc vàng úa.", "Cây mọc mập mạp, lá xanh đậm và ra nhiều hoa.", "Cây không cần quang hợp nên vẫn phát triển bình thường.", "Thân cây cứng cáp hơn cây trồng ngoài sáng."], "answer": 0}, {"id": "CN_73", "source": "Bài 6 – Cung cấp ánh sáng", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Nếu đặt chậu cây cảnh ưa bóng râm dưới ánh nắng mặt trời quá gắt thì cây sẽ bị sao?", "options": ["Lá cây có thể bị vàng hoặc cháy nắng, héo rũ.", "Lá cây càng xanh mướt và bóng đẹp hơn.", "Cây mọc thêm nhiều rễ phụ trên lá.", "Giá thể trong chậu tự động ẩm ướt hơn."], "answer": 0}, {"id": "CN_74", "source": "Bài 6 – Tưới nước", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Thời điểm thích hợp nhất trong ngày để tưới nước cho hoa, cây cảnh trong chậu là:", "options": ["Sáng sớm hoặc chiều mát.", "Giữa trưa nắng gắt (12 giờ trưa).", "Nửa đêm khi trời đang mưa to.", "Bất cứ lúc nào thấy nắng càng gắt càng tưới nhiều."], "answer": 0}, {"id": "CN_75", "source": "Bài 6 – Dấu hiệu thiếu nước / thừa nước", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Dấu hiệu nào cho thấy hoa, cây cảnh trong chậu đang bị THIẾU NƯỚC?", "options": ["Giá thể khô cứng, lá cây héo rũ, rủ xuống và khô dần từ mép lá.", "Mặt chậu ngập nước, rễ cây bị thối nhũn.", "Lá cây xanh bóng, cành mập mạp.", "Cây nở rất nhiều hoa tươi thắm."], "answer": 0}, {"id": "CN_76", "source": "Bài 6 – Dấu hiệu thừa nước", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Khi tưới quá nhiều nước làm chậu cây bị ỨNG NƯỚC, điều gì sẽ xảy ra với cây?", "options": ["Rễ cây thiếu ô-xi, bị thối nhũn, lá vàng úa và cây có thể bị chết.", "Cây phát triển nhanh hơn và ra hoa quanh năm.", "Lá cây trở nên dày và mọng nước hơn.", "Giá thể trở nên tơi xốp và khô ráo hơn."], "answer": 0}, {"id": "CN_77", "source": "Bài 6 – Bón phân", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Việc bón phân đúng cách cho hoa, cây cảnh trong chậu có tác dụng gì?", "options": ["Cung cấp chất dinh dưỡng giúp cây sinh trưởng tốt, xanh tươi và ra hoa đẹp.", "Thay thế hoàn toàn việc tưới nước cho cây.", "Giúp diệt sạch mọi loài sâu bọ trên lá.", "Làm giảm độ ẩm của đất trồng."], "answer": 0}, {"id": "CN_78", "source": "Bài 6 – Nguyên tắc bón phân", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Khi bón phân cho hoa, cây cảnh trong chậu cần thực hiện theo nguyên tắc nào?", "options": ["Bón đúng nhu cầu, đúng liều lượng, đúng lúc và đúng cách.", "Bón càng nhiều phân trong một lần thì cây càng tốt.", "Đổ trực tiếp phân hoá học đặc lên lá non và ngọn cây.", "Chỉ bón phân vào lúc giữa trưa nắng gắt."], "answer": 0}, {"id": "CN_79", "source": "Bài 6 – Cắt tỉa cây", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Vì sao cần thường xuyên cắt tỉa lá già, lá úa và cành khô cho hoa, cây cảnh?", "options": ["Để giữ dáng cây gọn gàng, đẹp mắt, thông thoáng và hạn chế sâu bệnh.", "Để cây không thể quang hợp được nữa.", "Để làm thân cây yếu và dễ đổ hơn.", "Để giảm lượng ô-xi cây thải ra."], "answer": 0}, {"id": "CN_80", "source": "Bài 6 – Vệ sinh lá cây", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Đối với các cây cảnh trồng trong nhà có bản lá to (như thiết mộc lan, lưỡi hổ), ta nên vệ sinh lá bằng cách nào?", "options": ["Dùng khăn vải mềm ẩm lau nhẹ nhàng bụi bẩn trên bề mặt lá.", "Dùng bàn chải sắt chà mạnh lên mặt lá.", "Phun nước xà phòng đặc lên toàn bộ cây.", "Xé bỏ hết các lá bị bám bụi."], "answer": 0}, {"id": "CN_81", "source": "Bài 6 – Bắt sâu & Bảo vệ cây", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 1", "image": "", "stem": "Ngoài sâu ăn lá, ta còn cần bảo vệ chậu hoa, cây cảnh khỏi sự phá hoại của những đối tượng nào?", "options": ["Ốc sên, côn trùng gây hại và vật nuôi trong nhà (chó, mèo, gà...).", "Ong mật và bướm đến thụ phấn cho hoa.", "Ánh sáng nhẹ buổi sáng sớm.", "Gió nhẹ thoáng mát."], "answer": 0}, {"id": "CN_82", "source": "Bài 6 – Ghép công việc & ý nghĩa", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 2", "image": "", "stem": "Ghép việc chăm sóc với ý nghĩa tương ứng:\n(1) Cung cấp đủ ánh sáng — (2) Bón phân hợp lí — (3) Cắt tỉa cành khô, lá úa\na) Cung cấp chất dinh dưỡng cho cây | b) Giúp cây quang hợp tốt | c) Giữ dáng đẹp và phòng sâu bệnh", "options": ["(1)-b, (2)-a, (3)-c", "(1)-a, (2)-b, (3)-c", "(1)-c, (2)-a, (3)-b", "(1)-b, (2)-c, (3)-a"], "answer": 0}, {"id": "CN_83", "source": "Bài 6 – Xử lí tình huống", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Chậu cây cảnh để trong phòng học của lớp 4A có biểu hiện thân vươn dài hướng về phía cửa sổ, lá nhạt màu. Em nên đề xuất cách xử lí nào?", "options": ["Chuyển chậu cây ra vị trí có nhiều ánh sáng tự nhiên hơn (gần cửa sổ hoặc hành lang thoáng sáng).", "Đưa chậu cây vào góc tối nhất của lớp học.", "Tưới thật nhiều nước cho cây ngập úng.", "Cắt bỏ toàn bộ ngọn cây."], "answer": 0}, {"id": "CN_84", "source": "Bài 6 – Xử lí tình huống", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Sau một trận mưa lớn, chậu hoa của nhà bạn Hà bị đọng đầy nước trên mặt chậu do lỗ đáy bị tắc. Bạn Hà nên làm gì ngay?", "options": ["Nghiêng nhẹ chậu cho thoát bớt nước đọng, thông lỗ thoát nước ở đáy chậu và đặt chậu ở nơi thoáng mát.", "Tưới thêm hai bình nước nữa vào chậu.", "Đem chậu cây vào tủ kín cất đi.", "Bón thêm thật nhiều phân đạm vào nước đọng."], "answer": 0}, {"id": "CN_85", "source": "Bài 6 – Vận dụng tổng hợp", "topic": "6. Chăm sóc hoa, cây cảnh trong chậu", "level": "Mức 3", "image": "", "stem": "Khi chăm sóc chậu cây xương rồng và chậu cây hoa hồng cùng đặt ngoài ban công, cách tưới nước nào sau đây HỢP LÍ nhất?", "options": ["Tưới nước thường xuyên giữ ẩm đều cho hoa hồng; còn xương rồng chỉ tưới ít nước khi giá thể đã khô hẳn.", "Tưới lượng nước thật nhiều như nhau cho cả hai chậu mỗi ngày.", "Chỉ tưới nước cho xương rồng và không bao giờ tưới nước cho hoa hồng.", "Tưới nước vào lúc 12 giờ trưa nắng gắt cho cả hai chậu."], "answer": 0}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+let appMode = 'tv';
+let levelFilter = 'ALL';
+let currentList = [];
+let currentTitle = '';
+let idx = 0;
+let userAnswers = {};
+let revealed = {};
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('btnTheme').textContent =
+    document.body.classList.contains('light') ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function setMode(m) {
+  appMode = m;
+  document.getElementById('modeTV').classList.toggle('active', m === 'tv');
+  document.getElementById('modeStudent').classList.toggle('active', m === 'student');
+  document.body.classList.toggle('tv-mode', m === 'tv');
+}
+
+function setLevelFilter(lv, btn) {
+  levelFilter = lv;
+  document.querySelectorAll('.filter-bar .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTopics();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))].sort();
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const items = QUESTIONS.filter(q => q.topic === t && (levelFilter === 'ALL' || q.level === levelFilter));
+    if (items.length === 0) return;
+    const m1 = items.filter(q => q.level === 'Mức 1').length;
+    const m2 = items.filter(q => q.level === 'Mức 2').length;
+    const m3 = items.filter(q => q.level === 'Mức 3').length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = () => startQuiz(t, items);
+    card.innerHTML = `
+      <div class="topic-title">${t}</div>
+      <div class="topic-meta">
+        <span><b>${items.length}</b> câu trắc nghiệm</span>
+        <div style="display:flex;gap:5px">
+          ${m1 ? `<span class="badge b-m1">M1: ${m1}</span>` : ''}
+          ${m2 ? `<span class="badge b-m2">M2: ${m2}</span>` : ''}
+          ${m3 ? `<span class="badge b-m3">M3: ${m3}</span>` : ''}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function startRandomQuiz(n) {
+  let pool = QUESTIONS.filter(q => levelFilter === 'ALL' || q.level === levelFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  startQuiz(`Đề ôn tập ngẫu nhiên (${pool.length} câu)`, pool);
+}
+
+function startQuiz(title, list) {
+  currentTitle = title;
+  currentList = list;
+  idx = 0;
+  userAnswers = {};
+  revealed = {};
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('quizView').classList.remove('hidden');
+  document.body.classList.toggle('tv-mode', appMode === 'tv');
+  renderQuestion();
+}
+
+function restartCurrent() { startQuiz(currentTitle, currentList); }
+
+function goHome() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+}
+
+function togglePassage() {
+  const box = document.getElementById('passageBox');
+  if (!currentList[idx] || !currentList[idx].passage_id) return;
+  box.classList.toggle('hidden');
+}
+
+function renderQuestion() {
+  const q = currentList[idx];
+  document.getElementById('quizTitle').textContent = currentTitle;
+  document.getElementById('quizCounter').textContent = `Câu ${idx + 1} / ${currentList.length}`;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / currentList.length) * 100}%`;
+
+  const lvClass = q.level === 'Mức 1' ? 'b-m1' : (q.level === 'Mức 2' ? 'b-m2' : 'b-m3');
+  document.getElementById('qMeta').innerHTML = `
+    <span class="badge ${lvClass}">${q.level}</span>
+    <span>Nguồn: <b>${q.source}</b></span>
+  `;
+  document.getElementById('qStem').textContent = q.stem;
+  const imgEl = document.getElementById('qImg');
+  if (q.image) { imgEl.src = q.image; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+
+  const pBox = document.getElementById('passageBox');
+  const pBtn = document.getElementById('btnPassage');
+  if (q.passage_id && PASSAGES[q.passage_id]) {
+    const p = PASSAGES[q.passage_id];
+    pBox.innerHTML = `<h3>📖 ${p.title}</h3>${p.content}`;
+    pBtn.classList.remove('hidden');
+  } else {
+    pBox.classList.add('hidden');
+    pBtn.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const isRevealed = !!revealed[idx];
+  const chosen = userAnswers[idx];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isRevealed) {
+      if (i === q.answer) btn.classList.add('correct');
+      else if (chosen === i) btn.classList.add('wrong');
+    }
+    btn.onclick = () => selectOption(i);
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btnReveal').classList.toggle('hidden', appMode === 'student' && isRevealed);
+  document.getElementById('btnNext').textContent =
+    idx === currentList.length - 1 ? (appMode === 'student' ? 'Nộp bài & Xem điểm ✓' : 'Kết thúc ✓') : 'Câu tiếp theo →';
+}
+
+function selectOption(i) {
+  if (appMode === 'student' && revealed[idx]) return;
+  userAnswers[idx] = i;
+  revealed[idx] = true;
+  renderQuestion();
+}
+
+function revealAnswer() {
+  revealed[idx] = !revealed[idx];
+  renderQuestion();
+}
+
+function prevQ() { if (idx > 0) { idx--; renderQuestion(); } }
+function nextQ() {
+  if (idx < currentList.length - 1) { idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+  let correct = 0;
+  const wrongItems = [];
+  currentList.forEach((q, i) => {
+    if (userAnswers[i] === q.answer) correct++;
+    else if (appMode === 'student') wrongItems.push({ q, chosen: userAnswers[i], num: i + 1 });
+  });
+  document.getElementById('scoreBig').textContent =
+    appMode === 'student' ? `${correct} / ${currentList.length}` : `Đã chiếu ${currentList.length} câu`;
+  document.getElementById('scoreMsg').textContent =
+    appMode === 'student'
+      ? `Tỉ lệ chính xác: ${Math.round((correct / currentList.length) * 100)}%`
+      : `Hoàn thành phần chữa bài chủ đề: ${currentTitle}`;
+
+  const rev = document.getElementById('reviewList');
+  if (wrongItems.length === 0) {
+    rev.innerHTML = appMode === 'student' ? '<p style="text-align:center;color:var(--green);font-weight:700">Xuất sắc! Không có câu nào sai.</p>' : '';
+  } else {
+    rev.innerHTML = '<h3 style="color:var(--red)">Các câu cần xem lại:</h3>' + wrongItems.map(w => `
+      <div class="review-item">
+        <div><b>Câu ${w.num} (${w.q.source}):</b> ${w.q.stem}</div>
+        <div style="margin-top:6px;font-size:0.95rem">
+          Bạn chọn: <b style="color:var(--red)">${w.chosen !== undefined ? LETTERS[w.chosen] + '. ' + w.q.options[w.chosen] : 'Chưa chọn'}</b>
+          &nbsp;|&nbsp; Đáp án đúng: <b style="color:var(--green)">${LETTERS[w.q.answer]}. ${w.q.options[w.q.answer]}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizView').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === ' ') { e.preventDefault(); revealAnswer(); }
+  else if (e.key.toLowerCase() === 'p') togglePassage();
+  else if (e.key.toLowerCase() === 'f') toggleFullScreen();
+});
+
+setMode('tv');
+renderTopics();
+</script>
+</body>
+</html>
